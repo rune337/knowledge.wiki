@@ -156,8 +156,6 @@ swap確認
 ```
 swapon --show
 ```
-<br/>
-
 
 ```
 出力

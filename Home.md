@@ -552,10 +552,13 @@ kube-flannel-ds   1         1         1       1            1           <none>   
 <br/>
 
 特定のpod<br/>
+```
 kubectl get pods -n kube-flannel -o wide
 
-出力
 ```
+
+```
+出力
 NAME                    READY   STATUS    RESTARTS   AGE   IP             NODE                    NOMINATED NODE   READINESS GATES
 kube-flannel-ds-qhss4   1/1     Running   0          81s   192.168.3.18   localhost.localdomain   <none>           <none>
 ```

@@ -281,7 +281,10 @@ bd3b2b2a49144       499038711c081       4 minutes ago        Exited             
 <br/>
 
 スワップ確認
+```
 free -h
+```
+
 ```
                total        used        free      shared  buff/cache   available
 Mem:           1.7Gi       565Mi       252Mi       7.0Mi       1.1Gi       1.2Gi

@@ -595,10 +595,9 @@ worker1                 Ready    <none>          3m38s   v1.33.4
 ```
 
 マスターでファイル作成
-
 vi nginx-pod-worker.yaml
 
-
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -610,6 +609,7 @@ spec:
   nodeSelector:
     # ここに、ステップ1で確認したワーカーノードのホスト名を正確に記入
     kubernetes.io/hostname: worker1
+```
 
 マスターで作成
 kubectl apply -f nginx-pod-worker.yaml

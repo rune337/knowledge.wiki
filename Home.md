@@ -622,7 +622,7 @@ systemctl start firewalld
 systemctl eneble firewalld
 ```
 
-**Workerの設定**
+## Workerの設定
 Worker. 
 kubeletのインストールまでした仮想マシンを複製する. 
 
@@ -690,7 +690,7 @@ worker1                 Ready    <none>          3m38s   v1.33.4
 ```
 <br/>
 
-**podを立てる**<br/>
+## podを立てる
 マスターでファイル作成  
 vi nginx-pod-worker.yaml. 
 

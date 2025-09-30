@@ -2,7 +2,7 @@
 Virtual box上でのk8s構築手順   
 修正含めて設定コマンド
 
-Master設定
+**Master設定**  
 インターフェスを静的にIP設定
 ```
 nmcli connection modify enp0s9 ipv4.method manual

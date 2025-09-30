@@ -17,10 +17,10 @@ net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 EOF
 "
-```.      
+```
 
 
-IPテーブルを設定したのでカーネルパラメータの再読み込み
+IPテーブルを設定したのでカーネルパラメータの再読み込み    
 ```
 sysctl --system
 ```

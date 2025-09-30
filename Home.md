@@ -118,8 +118,9 @@ swap設定確認
 swapon --show
 ```
 
-出力
+
 ```
+出力
 NAME      TYPE      SIZE USED PRIO
 /dev/dm-1 partition   2G   0B   -2
 ```
@@ -139,8 +140,9 @@ swap確認
 swapon --show
 ```
 
-実行結果
+
 ```
+出力
 [root@localhost ~]#
 ```
 

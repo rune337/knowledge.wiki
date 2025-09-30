@@ -1,6 +1,6 @@
 # Wikiみたいなもの
-## Virtual box上でのk8s構築手順
-### 修正含めて設定コマンド
+Virtual box上でのk8s構築手順   
+修正含めて設定コマンド
 
 Master設定
 インターフェスを静的にIP設定

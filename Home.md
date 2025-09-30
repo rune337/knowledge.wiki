@@ -265,6 +265,7 @@ sudo sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/conf
 ### 再起動
 sudo systemctl restart containerd
 
+```
 ### 設定追記
 cat <<EOF | tee kubeadm-config.yaml
 apiVersion: kubeadm.k8s.io/v1beta3
@@ -287,6 +288,7 @@ networking:
 controllerManager: {}
 scheduler: {}
 EOF
+```
 
 ### 初期化
 sudo kubeadm init --config kubeadm-config.yaml

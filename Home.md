@@ -159,13 +159,13 @@ Aug 23 16:39:04 localhost.localdomain kubelet[15890]: I0823 16:39:04.743987   15
 Aug 23 16:39:06 localhost.localdomain kubelet[15890]: I0823 16:39:06.543392   15890 status_manager.go:895] "Failed to get status for pod" podUID="7a184fb0f5ba83bf1b2b03eeb6b01838" pod="kube-system/kube-controller-manager-localhost.local>
 [root@localhost ~]#
 
-###ホームディレクトリにkubernetesのファイル作成
+### ホームディレクトリにkubernetesのファイル作成
 mkdir -p $HOME/.kube
 
 ### 設定ファイルコピー
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 
-###権限変更
+### 権限変更
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 ### コンテナ起動しているか確認

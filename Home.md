@@ -551,7 +551,7 @@ kube-flannel-ds   1         1         1       1            1           <none>   
 ```
 <br/>
 
-特定のpod
+特定のpod<br/>
 kubectl get pods -n kube-flannel -o wide
 
 出力

@@ -690,7 +690,7 @@ worker1                 Ready    <none>          3m38s   v1.33.4
 ```
 <br/>
 
-**podを立てる**
+**podを立てる**<br/>
 マスターでファイル作成  
 vi nginx-pod-worker.yaml. 
 

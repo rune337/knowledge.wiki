@@ -560,17 +560,20 @@ systemctl start firewalld
 
 systemctl eneble firewalld
 
-# Worker
+Worker. 
 kubeletのインストールまでした仮想マシンを複製する
 
-workerで有効にする
+workerで有効にする  
 systemclt start containerd
 
-swapオフ
+swapオフ  
+```
 sudo swapoff -a
-sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
+```
 
-systemctl start kubelet
+sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab  
+
+systemctl start kubelet  
 
 systemctl enable kubelet
 

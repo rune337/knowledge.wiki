@@ -97,6 +97,7 @@ swapon --show
 systemctl start kubelet
 
 ### 実行結果
+```
 systemctl status kubelet
 ● kubelet.service - kubelet: The Kubernetes Node Agent
      Loaded: loaded (/usr/lib/systemd/system/kubelet.service; disabled; preset: disabled)
@@ -112,6 +113,7 @@ Aug 23 16:37:07 localhost.localdomain systemd[1]: kubelet.service: Main process 
 Aug 23 16:37:07 localhost.localdomain systemd[1]: kubelet.service: Failed with result 'exit-code'.
 [root@localhost ~]# q
 -bash: q: command not found
+```
 
 ### kubeadmでinit
 kubeadm init \
@@ -132,6 +134,7 @@ kubeadm init \
 systemctl kubelet status
 
 ### 実行結果
+```
 Unknown command verb kubeket.
 [root@localhost ~]# systemctl status kubelet
 ● kubelet.service - kubelet: The Kubernetes Node Agent
@@ -158,6 +161,7 @@ Aug 23 16:39:01 localhost.localdomain kubelet[15890]: E0823 16:39:01.019094   15
 Aug 23 16:39:04 localhost.localdomain kubelet[15890]: I0823 16:39:04.743987   15890 scope.go:117] "RemoveContainer" containerID="72dcde15d679237e362dc9dfd47ff0f7562933a43a14019356a90d5cca4bb094"
 Aug 23 16:39:06 localhost.localdomain kubelet[15890]: I0823 16:39:06.543392   15890 status_manager.go:895] "Failed to get status for pod" podUID="7a184fb0f5ba83bf1b2b03eeb6b01838" pod="kube-system/kube-controller-manager-localhost.local>
 [root@localhost ~]#
+```
 
 ### ホームディレクトリにkubernetesのファイル作成
 mkdir -p $HOME/.kube
@@ -170,6 +174,7 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 ### コンテナ起動しているか確認
 crictl ps -a
+```
 CONTAINER           IMAGE               CREATED              STATE               NAME                      ATTEMPT             POD ID              POD                                             NAMESPACE
 921c917ddcce2       358ab71c1a1ea       23 seconds ago       Running             kube-controller-manager   6                   3769e4ce00148       kube-controller-manager-localhost.localdomain   kube-system
 888803da30f7d       1b2ea5e018dbb       41 seconds ago       Running             kube-proxy                3                   b299c2ca12552       kube-proxy-f46zm                                kube-system
@@ -179,12 +184,15 @@ dd5081f308e22       ab4ad8a84c3c6       About a minute ago   Exited             
 671da03e78ad7       358ab71c1a1ea       3 minutes ago        Exited              kube-controller-manager   5                   87fb0e18924b6       kube-controller-manager-localhost.localdomain   kube-system
 ba4f6fb08c22c       499038711c081       4 minutes ago        Running             etcd                      4                   5cfb1d453d669       etcd-localhost.localdomain                      kube-system
 bd3b2b2a49144       499038711c081       4 minutes ago        Exited              etcd                      3                   6856ebb192947       etcd-localhost.localdomain                      kube-system
+```
 
 ### スワップ確認
 free -h
+```
                total        used        free      shared  buff/cache   available
 Mem:           1.7Gi       565Mi       252Mi       7.0Mi       1.1Gi       1.2Gi
 Swap:             0B          0B          0B
+```
 
 ### コンテナを自動起動にする
 systemctl enable containerd
@@ -193,8 +201,10 @@ systemctl enable containerd
 systemctl enable kubelet
 
 
-### コンテナ起動確認
+### コンテナ起動確認うまく起動しないので推移確認
 crictl ps -a
+
+```
 CONTAINER           IMAGE               CREATED              STATE               NAME                      ATTEMPT             POD ID              POD                                             NAMESPACE
 136308aad2e60       499038711c081       15 seconds ago       Running             etcd                      5                   b3df1a83f9b0f       etcd-localhost.localdomain                      kube-system
 133459e3a1359       358ab71c1a1ea       38 seconds ago       Exited              kube-controller-manager   7                   c7275a69cf24e       kube-controller-manager-localhost.localdomain   kube-system
@@ -204,6 +214,7 @@ ee05268835708       ab4ad8a84c3c6       2 minutes ago        Exited             
 888803da30f7d       1b2ea5e018dbb       3 minutes ago        Exited              kube-proxy                3                   b299c2ca12552       kube-proxy-f46zm                                kube-system
 9870f698c3655       1f41885d0a911       5 minutes ago        Exited              kube-apiserver            4                   3fabccbbda4f6       kube-apiserver-localhost.localdomain            kube-system
 ba4f6fb08c22c       499038711c081       6 minutes ago        Exited              etcd                      4                   5cfb1d453d669       etcd-localhost.localdomain                      kube-system
+
 [root@localhost ~]# crictl ps -a
 CONTAINER           IMAGE               CREATED             STATE               NAME                      ATTEMPT             POD ID              POD                                             NAMESPACE
 136308aad2e60       499038711c081       21 seconds ago      Running             etcd                      5                   b3df1a83f9b0f       etcd-localhost.localdomain                      kube-system
@@ -215,6 +226,7 @@ ee05268835708       ab4ad8a84c3c6       2 minutes ago       Exited              
 9870f698c3655       1f41885d0a911       5 minutes ago       Exited              kube-apiserver            4                   3fabccbbda4f6       kube-apiserver-localhost.localdomain            kube-system
 ba4f6fb08c22c       499038711c081       6 minutes ago       Exited              etcd                      4                   5cfb1d453d669       etcd-localhost.localdomain                      kube-system
 [root@localhost ~]#
+
 [root@localhost ~]# crictl ps -a
 CONTAINER           IMAGE               CREATED             STATE               NAME                      ATTEMPT             POD ID              POD                                             NAMESPACE
 136308aad2e60       499038711c081       22 seconds ago      Running             etcd                      5                   b3df1a83f9b0f       etcd-localhost.localdomain                      kube-system
@@ -225,9 +237,11 @@ ee05268835708       ab4ad8a84c3c6       2 minutes ago       Exited              
 888803da30f7d       1b2ea5e018dbb       3 minutes ago       Exited              kube-proxy                3                   b299c2ca12552       kube-proxy-f46zm                                kube-system
 9870f698c3655       1f41885d0a911       5 minutes ago       Exited              kube-apiserver            4                   3fabccbbda4f6       kube-apiserver-localhost.localdomain            kube-system
 ba4f6fb08c22c       499038711c081       6 minutes ago       Exited              etcd                      4                   5cfb1d453d669       etcd-localhost.localdomain                      kube-system
+
 [root@localhost ~]# kubectl get node
 ^C
 [root@localhost ~]#
+
 [root@localhost ~]# crictl ps -a
 CONTAINER           IMAGE               CREATED              STATE               NAME                      ATTEMPT             POD ID              POD                                             NAMESPACE
 136308aad2e60       499038711c081       About a minute ago   Running             etcd                      5                   b3df1a83f9b0f       etcd-localhost.localdomain                      kube-system
@@ -237,6 +251,7 @@ CONTAINER           IMAGE               CREATED              STATE              
 ee05268835708       ab4ad8a84c3c6       2 minutes ago        Exited              kube-scheduler            7                   4f7e7adb42c4b       kube-scheduler-localhost.localdomain            kube-system
 9870f698c3655       1f41885d0a911       6 minutes ago        Exited              kube-apiserver            4                   3fabccbbda4f6       kube-apiserver-localhost.localdomain            kube-system
 ba4f6fb08c22c       499038711c081       7 minutes ago        Exited              etcd                      4                   5cfb1d453d669       etcd-localhost.localdomain                      kube-system
+```
 
 ### コンテナ起動していないので一度リセット
 sudo kubeadm reset -f
@@ -313,6 +328,8 @@ localhost.localdomain   NotReady   control-plane   2m35s   v1.33.4
 [root@localhost ~]#
 [root@localhost ~]#
 [root@localhost ~]# kubectl get pods -n kube-system -o wide
+
+```
 NAME                                            READY   STATUS    RESTARTS   AGE     IP             NODE                    NOMINATED NODE   READINESS GATES
 coredns-674b8bbfcf-8tppx                        0/1     Pending   0          2m28s   <none>         <none>                  <none>           <none>
 coredns-674b8bbfcf-gg7wp                        0/1     Pending   0          2m28s   <none>         <none>                  <none>           <none>
@@ -321,17 +338,20 @@ kube-apiserver-localhost.localdomain            1/1     Running   6          2m3
 kube-controller-manager-localhost.localdomain   1/1     Running   9          2m33s   192.168.3.18   localhost.localdomain   <none>           <none>
 kube-proxy-b7cns                                1/1     Running   0          2m29s   192.168.3.18   localhost.localdomain   <none>           <none>
 kube-scheduler-localhost.localdomain            1/1     Running   8          2m33s   192.168.3.18   localhost.localdomain   <none>           <none>
+```
 
 ### flannel適用
 kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 
 ### 正常に作られた出力
+```
 namespace/kube-flannel created
 serviceaccount/flannel created
 clusterrole.rbac.authorization.k8s.io/flannel created
 clusterrolebinding.rbac.authorization.k8s.io/flannel created
 configmap/kube-flannel-cfg created
 daemonset.apps/kube-flannel-ds created
+```
 
 ### ノード取得
  kubectl get node
@@ -344,6 +364,7 @@ localhost.localdomain   Ready    control-plane   5m44s   v1.33.4
 kubectl get pods -n kube-system -o wide
 
 ### 正常な出力
+```
 NAME                                            READY   STATUS    RESTARTS   AGE     IP             NODE                    NOMINATED NODE   READINESS GATES
 coredns-674b8bbfcf-8tppx                        1/1     Running   0          5m50s   10.244.0.3     localhost.localdomain   <none>           <none>
 coredns-674b8bbfcf-gg7wp                        1/1     Running   0          5m50s   10.244.0.2     localhost.localdomain   <none>           <none>
@@ -352,24 +373,30 @@ kube-apiserver-localhost.localdomain            1/1     Running   6          5m5
 kube-controller-manager-localhost.localdomain   1/1     Running   9          5m55s   192.168.3.18   localhost.localdomain   <none>           <none>
 kube-proxy-b7cns                                1/1     Running   0          5m51s   192.168.3.18   localhost.localdomain   <none>           <none>
 kube-scheduler-localhost.localdomain            1/1     Running   8          5m55s   192.168.3.18   localhost.localdomain   <none>           <none>
+```
 
 ### 特定のpodのデーモンセット
  kubectl get daemonset -n kube-flannel
 
 ### 出力
+```
 NAME              DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
 kube-flannel-ds   1         1         1       1            1           <none>          49s
+```
 
 ### 特定のpod
 kubectl get pods -n kube-flannel -o wide
 
 ### 出力
+```
 NAME                    READY   STATUS    RESTARTS   AGE   IP             NODE                    NOMINATED NODE   READINESS GATES
 kube-flannel-ds-qhss4   1/1     Running   0          81s   192.168.3.18   localhost.localdomain   <none>           <none>
+```
 
 ### ifconfig
 
 ### 出力
+```
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -410,7 +437,7 @@ kube-flannel-ds-qhss4   1/1     Running   0          81s   192.168.3.18   localh
     link/ether 72:54:9e:8f:71:47 brd ff:ff:ff:ff:ff:ff link-netns cni-76140a16-51a8-6f83-6f9b-e0ccc63183e3
     inet6 fe80::7054:9eff:fe8f:7147/64 scope link
        valid_lft forever preferred_lft forever
-
+```
 
 ### ファイアウォールアクセス許可
 systemctl status firewalld
@@ -441,17 +468,19 @@ sudo hostnamectl set-hostname worker1
 新しいシェルを開く
 exec bash
 
+### workerをmasterに参加させる
 kubeadm join 192.168.7.4:6443 --token i2nj1a.nnr6g6o4ef57khgi \
         --discovery-token-ca-cert-hash sha256:8fbfaff03c187af972445f2e2986a298789af803da675d7e3ce9292bd7dbe136
 
 
-pod作成
+### pod作成
 対象にするノードの名前確認
 kubectl get node
+```
 NAME                    STATUS   ROLES           AGE     VERSION
 localhost.localdomain   Ready    control-plane   15m     v1.33.4
 worker1                 Ready    <none>          3m38s   v1.33.4
-
+```
 
 マスターでファイル作成
 

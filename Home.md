@@ -133,8 +133,6 @@ swap設定確認
 ```
 swapon --show
 ```
-<br/>
-
 ```
 出力
 NAME      TYPE      SIZE USED PRIO
@@ -171,7 +169,6 @@ kubeletステータス確認
 ```
 systemctl start kubelet
 ```
-<br/>
 
 実行結果
 ```

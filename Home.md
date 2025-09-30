@@ -244,7 +244,8 @@ Aug 23 16:39:06 localhost.localdomain kubelet[15890]: I0823 16:39:06.543392   15
 ```
 <br/>
 
-```ホームディレクトリにkubernetesのファイル作成
+ホームディレクトリにkubernetesのファイル作成
+```
 mkdir -p $HOME/.kube
 ```
 <br/>

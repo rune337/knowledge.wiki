@@ -2,7 +2,6 @@
 ## Virtual box上でのk8s構築手順
 ## 修正含めて設定コマンド
 
-
 Master設定
 インターフェスを静的にIP設定
 ```
@@ -36,28 +35,39 @@ ca認証のパッケージインストール
 yum install -y ca-certificates
 ```
 
-### ドッカーインストールのためのリポジトリの追加
+ドッカーインストールのためのリポジトリの追加
+```
 sudo yum-config-manager \
     --add-repo \
     https://download.docker.com/linux/centos/docker-ce.repo
+```
 
-### コンテナインストール
+コンテナインストール
+```
 yum install containerd
+```
 
-### コンテナディレクトリ作成
+コンテナディレクトリ作成
+```
 mkdir /etc/containerd
+```
 
-### コンテナ設定
+コンテナ設定
+```
 containerd config default | sudo tee /etc/containerd/config.toml
+```
 
-### コンテナ設定
+コンテナ設定
+```
 sh -c "cat <<EOF > /etc/modules-load.d/containerd.conf
 overlay
 br_netfilter
 EOF
 "
+```
 
-### k8sのリポジトリ設定
+k8sのリポジトリ設定
+```
 cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
@@ -66,49 +76,80 @@ enabled=1
 gpgcheck=1
 gpgkey=https://pkgs.k8s.io/core:/stable:/v1.33/rpm/repodata/repomd.xml.key
 EOF
+```
 
-### kubectlインストール
+kubectlインストール
+```
 sudo yum install -y kubectl
+```
 
-### yumパッケージ更新
+yumパッケージ更新
+```
 yum -y update
+```
 
-### kubeletインストール
+kubeletインストール
+```
 yum install -y kubelet kubeadm kubectl
+```
 
-### コンテナサービスの起動確認
+コンテナサービスの起動確認
+```
 systemctl status containned
+```
 
-### コンテナサービスの起動
+コンテナサービスの起動
+```
 systemctl start containerd
+```
 
-### コンテナサービスの起動確認
+コンテナサービスの起動確認
+```
 systemctl status containerd
+```
 
-### crictlでプロセス確認
+crictlでプロセス確認
+```
 crictl ps
+```
 
-### swap設定確認
+swap設定確認
+```
 swapon --show
+```
+
+出力
+```
 NAME      TYPE      SIZE USED PRIO
 /dev/dm-1 partition   2G   0B   -2
+```
 
-### swapオフにする
+swapオフにする
+```
 swapoff -a
+```
 
-### /etc/fstab の中にある swap 項目をコメントアウトするためのワンライナー
+/etc/fstab の中にある swap 項目をコメントアウトするためのワンライナー
+```
 sed -i '/ swap / s/^\(.*\)$/#\1/' /etc/fstab
+```
 
-### swap確認
+swap確認
+```
 swapon --show
+```
 
-### 実行結果
+実行結果
+```
 [root@localhost ~]#
+```
 
-### kubeletステータス確認
+kubeletステータス確認
+```
 systemctl start kubelet
+```
 
-### 実行結果
+実行結果
 ```
 systemctl status kubelet
 ● kubelet.service - kubelet: The Kubernetes Node Agent
@@ -127,25 +168,31 @@ Aug 23 16:37:07 localhost.localdomain systemd[1]: kubelet.service: Failed with r
 -bash: q: command not found
 ```
 
-### kubeadmでinit
+kubeadmでinit
+```
+修正前
 kubeadm init \
 --pod-network-cidr=10.244.0.0/16 \
 --cri-socket /var/run/containerd/containerd.sock \
 --token-ttl 0
-
+```
 ↓
+修正後
+```
 こうすべき
 kubeadm init \
 --pod-network-cidr=10.244.0.0/16 \
 --cri-socket /var/run/containerd/containerd.sock \
 --token-ttl 0 \
 --apiserver-advertise-address=192.168.7.4
+```
 
-
-### initしたのでステータス確認
+initしたのでステータス確認
+```
 systemctl kubelet status
+```
 
-### 実行結果
+実行結果
 ```
 Unknown command verb kubeket.
 [root@localhost ~]# systemctl status kubelet
@@ -175,17 +222,25 @@ Aug 23 16:39:06 localhost.localdomain kubelet[15890]: I0823 16:39:06.543392   15
 [root@localhost ~]#
 ```
 
-### ホームディレクトリにkubernetesのファイル作成
+```ホームディレクトリにkubernetesのファイル作成
 mkdir -p $HOME/.kube
+```
 
-### 設定ファイルコピー
+設定ファイルコピー
+```
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+```
 
-### 権限変更
+権限変更
+```
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
 
-### コンテナ起動しているか確認
+コンテナ起動しているか確認
+```
 crictl ps -a
+```
+
 ```
 CONTAINER           IMAGE               CREATED              STATE               NAME                      ATTEMPT             POD ID              POD                                             NAMESPACE
 921c917ddcce2       358ab71c1a1ea       23 seconds ago       Running             kube-controller-manager   6                   3769e4ce00148       kube-controller-manager-localhost.localdomain   kube-system
@@ -198,7 +253,7 @@ ba4f6fb08c22c       499038711c081       4 minutes ago        Running            
 bd3b2b2a49144       499038711c081       4 minutes ago        Exited              etcd                      3                   6856ebb192947       etcd-localhost.localdomain                      kube-system
 ```
 
-### スワップ確認
+スワップ確認
 free -h
 ```
                total        used        free      shared  buff/cache   available
@@ -206,15 +261,20 @@ Mem:           1.7Gi       565Mi       252Mi       7.0Mi       1.1Gi       1.2Gi
 Swap:             0B          0B          0B
 ```
 
-### コンテナを自動起動にする
+コンテナを自動起動にする
+```
 systemctl enable containerd
+```
 
-### kubeletを自動起動にする
+kubeletを自動起動にする
+```
 systemctl enable kubelet
+```
 
-
-### コンテナ起動確認うまく起動しないので推移確認
+コンテナ起動確認うまく起動しないので推移確認
+```
 crictl ps -a
+```
 
 ```
 CONTAINER           IMAGE               CREATED              STATE               NAME                      ATTEMPT             POD ID              POD                                             NAMESPACE
@@ -265,32 +325,50 @@ ee05268835708       ab4ad8a84c3c6       2 minutes ago        Exited             
 ba4f6fb08c22c       499038711c081       7 minutes ago        Exited              etcd                      4                   5cfb1d453d669       etcd-localhost.localdomain                      kube-system
 ```
 
-### コンテナ起動していないので一度リセット
+コンテナ起動していないので一度リセット
+```
 sudo kubeadm reset -f
+```
 
-###設定値リセット
+設定値リセット
+```
 sudo ip link delete cni0 2>/dev/null
+```
 
-### 設定値リセット
+設定値リセット
+```
 sudo ip link delete flannel.1 2>/dev/null
+```
 
-### 設定ファイル削除
+設定ファイル削除
+```
 sudo rm -rf /var/lib/etcd
+```
 
-### iptables のルールをすべて初期化（クリア）
+iptables のルールをすべて初期化（クリア）
+```
 sudo iptables -F && sudo iptables -t nat -F && sudo iptables -t mangle -F && sudo iptables -X
+```
 
-### ディレクトリ作成
+ディレクトリ作成
+```
 sudo mkdir -p /etc/containerd
+```
 
-### 設定
+設定
+```
 containerd config default | sudo tee /etc/containerd/config.toml
+```
 
-### 設置値変更
+設置値変更
+```
 sudo sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/config.toml
+```
 
-### 再起動
+再起動
+```
 sudo systemctl restart containerd
+```
 
 ```
 ### 設定追記
@@ -317,29 +395,41 @@ scheduler: {}
 EOF
 ```
 
-### 初期化
+初期化
+```
 sudo kubeadm init --config kubeadm-config.yaml
+```
 
-### ディレクトリ作成
+ディレクトリ作成
+```
 mkdir -p $HOME/.kube
+```
 
-### コピー
+コピー
+```
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+```
 
-### 所有権を現在のユーザに変更
+所有権を現在のユーザに変更
+```
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
 
-### ノード取得できるか確認
+ノード取得できるか確認
+```
 kubectl get node
+```
 
-### 取得できている出力
+取得できている出力
+```
 NAME                    STATUS     ROLES           AGE     VERSION
 localhost.localdomain   NotReady   control-plane   2m35s   v1.33.4
+```
 
-### コンテナ取得できるか
-[root@localhost ~]#
-[root@localhost ~]#
-[root@localhost ~]# kubectl get pods -n kube-system -o wide
+コンテナ取得できるか
+```
+kubectl get pods -n kube-system -o wide
+```
 
 ```
 NAME                                            READY   STATUS    RESTARTS   AGE     IP             NODE                    NOMINATED NODE   READINESS GATES
@@ -352,10 +442,11 @@ kube-proxy-b7cns                                1/1     Running   0          2m2
 kube-scheduler-localhost.localdomain            1/1     Running   8          2m33s   192.168.3.18   localhost.localdomain   <none>           <none>
 ```
 
-### flannel適用
+```flannel適用
 kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+```
 
-### 正常に作られた出力
+正常に作られた出力
 ```
 namespace/kube-flannel created
 serviceaccount/flannel created
@@ -365,18 +456,25 @@ configmap/kube-flannel-cfg created
 daemonset.apps/kube-flannel-ds created
 ```
 
-### ノード取得
- kubectl get node
+ノード取得
+```
+kubectl get node
+```
 
-### 正常出力
+```
+正常出力
 NAME                    STATUS   ROLES           AGE     VERSION
 localhost.localdomain   Ready    control-plane   5m44s   v1.33.4
-
-### pod取得
-kubectl get pods -n kube-system -o wide
-
-### 正常な出力
 ```
+
+pod取得
+```
+kubectl get pods -n kube-system -o wide
+```
+
+
+```
+正常な出力
 NAME                                            READY   STATUS    RESTARTS   AGE     IP             NODE                    NOMINATED NODE   READINESS GATES
 coredns-674b8bbfcf-8tppx                        1/1     Running   0          5m50s   10.244.0.3     localhost.localdomain   <none>           <none>
 coredns-674b8bbfcf-gg7wp                        1/1     Running   0          5m50s   10.244.0.2     localhost.localdomain   <none>           <none>
@@ -387,16 +485,18 @@ kube-proxy-b7cns                                1/1     Running   0          5m5
 kube-scheduler-localhost.localdomain            1/1     Running   8          5m55s   192.168.3.18   localhost.localdomain   <none>           <none>
 ```
 
-### 特定のpodのデーモンセット
- kubectl get daemonset -n kube-flannel
+特定のpodのデーモンセット
+```
+kubectl get daemonset -n kube-flannel
+```
 
-### 出力
+出力
 ```
 NAME              DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
 kube-flannel-ds   1         1         1       1            1           <none>          49s
 ```
 
-### 特定のpod
+特定のpod
 kubectl get pods -n kube-flannel -o wide
 
 ### 出力

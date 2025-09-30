@@ -507,9 +507,9 @@ NAME                    READY   STATUS    RESTARTS   AGE   IP             NODE  
 kube-flannel-ds-qhss4   1/1     Running   0          81s   192.168.3.18   localhost.localdomain   <none>           <none>
 ```
 
-### ifconfig
+ifconfig. 
 
-### 出力
+出力
 ```
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -553,56 +553,74 @@ kube-flannel-ds-qhss4   1/1     Running   0          81s   192.168.3.18   localh
        valid_lft forever preferred_lft forever
 ```
 
-### ファイアウォールアクセス許可
+ファイアウォールアクセス許可
+```
 systemctl status firewalld
-
+```
+```
 systemctl start firewalld
-
+```
+```
 systemctl eneble firewalld
+```
 
 Worker. 
-kubeletのインストールまでした仮想マシンを複製する
+kubeletのインストールまでした仮想マシンを複製する. 
 
-workerで有効にする  
+workerで有効にする. 
+```
 systemclt start containerd
+```
 
 swapオフ  
 ```
 sudo swapoff -a
 ```
 
+```
 sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab  
+```
 
+```
 systemctl start kubelet  
+```
 
+```
 systemctl enable kubelet
+```
 
+```
 systemctl enable containerd
+```
 
-
-masterと名前重複すると登録できない
-
+masterと名前重複すると登録できない. 
+```
 sudo hostnamectl set-hostname worker1
-
-新しいシェルを開く
+``` 
+新しいシェルを開く. 
+```
 exec bash
+```
 
-workerをmasterに参加させる
+workerをmasterに参加させる. 
+```
 kubeadm join 192.168.7.4:6443 --token i2nj1a.nnr6g6o4ef57khgi \
         --discovery-token-ca-cert-hash sha256:8fbfaff03c187af972445f2e2986a298789af803da675d7e3ce9292bd7dbe136
-
+```
 
 pod作成
 対象にするノードの名前確認
+```
 kubectl get node
+```
 ```
 NAME                    STATUS   ROLES           AGE     VERSION
 localhost.localdomain   Ready    control-plane   15m     v1.33.4
 worker1                 Ready    <none>          3m38s   v1.33.4
 ```
 
-マスターでファイル作成
-vi nginx-pod-worker.yaml
+マスターでファイル作成  
+vi nginx-pod-worker.yaml. 
 
 ```
 apiVersion: v1
@@ -618,15 +636,25 @@ spec:
     kubernetes.io/hostname: worker1
 ```
 
-マスターで作成
+マスターで作成. 
+```
 kubectl apply -f nginx-pod-worker.yaml
+```
+
+```
 出力
 pod/nginx-test-pod created
+```
 
-マスターで確認
+マスターで確認. 
+```
 kubectl get pods -o wide
+```
+
+```
 NAME             READY   STATUS    RESTARTS      AGE   IP           NODE      NOMINATED NODE   READINESS GATES
 nginx-test-pod   1/1     Running   1 (22s ago)   36s   10.244.1.3   worker1   <none>           <none>
+```
 
 worker1に作成されていることが確認できる
 

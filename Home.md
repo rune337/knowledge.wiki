@@ -1,6 +1,6 @@
 # Wikiみたいなもの
 ## Virtual box上でのk8s構築手順
-## 修正含めて設定コマンド
+### 修正含めて設定コマンド
 
 Master設定
 インターフェスを静的にIP設定
@@ -558,11 +558,13 @@ systemctl start firewalld
 
 systemctl eneble firewalld
 
+# Worker
+kubeletのインストールまでした仮想マシンを複製する
 
-### workerで有効にする
+workerで有効にする
 systemclt start containerd
 
-### swapオフ
+swapオフ
 sudo swapoff -a
 sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
 
@@ -580,12 +582,12 @@ sudo hostnamectl set-hostname worker1
 新しいシェルを開く
 exec bash
 
-### workerをmasterに参加させる
+workerをmasterに参加させる
 kubeadm join 192.168.7.4:6443 --token i2nj1a.nnr6g6o4ef57khgi \
         --discovery-token-ca-cert-hash sha256:8fbfaff03c187af972445f2e2986a298789af803da675d7e3ce9292bd7dbe136
 
 
-### pod作成
+pod作成
 対象にするノードの名前確認
 kubectl get node
 ```

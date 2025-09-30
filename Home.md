@@ -9,6 +9,7 @@ Master設定
 nmcli connection modify enp0s9 ipv4.method manual
 ```
 
+
 IPテーブルの設定
 ```
 sh -c "cat <<EOF > /etc/sysctl.d/j8s.conf

@@ -180,8 +180,8 @@ kubeadm init \
 ```
 ↓
 修正後
-```
 こうすべき
+```
 kubeadm init \
 --pod-network-cidr=10.244.0.0/16 \
 --cri-socket /var/run/containerd/containerd.sock \

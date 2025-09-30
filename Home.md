@@ -623,7 +623,7 @@ systemctl eneble firewalld
 ```
 
 ## Workerの設定
-Worker. 
+Workerとするため、
 kubeletのインストールまでした仮想マシンを複製する. 
 
 workerで有効にする. 

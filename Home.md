@@ -2,26 +2,38 @@
 ## Virtual box上でのk8s構築手順
 ## 修正含めて設定コマンド
 
-### インターフェスを静的にIP設定
-nmcli connection modify enp0s9 ipv4.method manual
 
-### IPテーブルの設定
+Master設定
+インターフェスを静的にIP設定
+```
+nmcli connection modify enp0s9 ipv4.method manual
+```
+
+IPテーブルの設定
+```
 sh -c "cat <<EOF > /etc/sysctl.d/j8s.conf
 net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 EOF
 "
+```
 
 
-### IPテーブルを設定したのでカーネルパラメータの再読み込み
+IPテーブルを設定したのでカーネルパラメータの再読み込み
+```
 sysctl --system
+```
 
-### yum関連のパッケージを管理するソフトのインストール
+yum関連のパッケージを管理するソフトのインストール
+```
 yum install -y yum-utils
+```
 
-### ca認証のパッケージインストール
+ca認証のパッケージインストール
+```
 yum install -y ca-certificates
+```
 
 ### ドッカーインストールのためのリポジトリの追加
 sudo yum-config-manager \

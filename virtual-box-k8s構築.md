@@ -1,5 +1,4 @@
-# Wikiみたいなもの
-Virtual box上でのk8s構築手順   
+# Virtual box上でのk8s構築手順   
 修正含めて設定コマンド<br/><br/>
 
 **Master設定**<br/><br/>

@@ -105,7 +105,7 @@ yum install -y kubelet kubeadm kubectl
 
 コンテナサービスの起動確認
 ```
-systemctl status containned
+systemctl status containerd
 ```
 <br/>
 

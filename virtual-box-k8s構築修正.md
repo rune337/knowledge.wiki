@@ -278,3 +278,37 @@ firewall自動起動しない
 ```
 systemctl disable firewalld
 ```
+
+
+#### Worker
+kubeclt kubeadm kubeletまでインストールしたものを複製<br/>
+IPを変える<br/>
+
+ホスト名変更<br/>
+```
+sudo hostnamectl set-hostname worker1
+```
+
+コンテナ起動
+```
+systemctl start containerd
+```
+
+kubelet起動
+```
+systemctl start kubelet
+```
+
+新しいシェルを開く
+```
+exec bash
+```
+
+マスターに参加、ソケット指定する
+```
+sudo kubeadm join 192.168.7.7:6443 --token w2u3g8.0i5irunmob5obpan \
+	--discovery-token-ca-cert-hash sha256:a74693ed6b8fb81a7c03257349df1dd416faad0acde134a34ae04778e74d3bf5 \
+	--cri-socket unix:///run/containerd/containerd.sock
+```
+
+

@@ -1,5 +1,6 @@
 # コンテンツリンク
 
 [[MAC virtual boxホストオンリーアダプタ]]<br/>
-[[Virtual box上でのk8s構築手順]]<br/>
+[[Virtual box上でのk8s構築修正前]]<br/>
+[[Virtual box上でのk8s構築修正]] <br/>
 [[github操作メモ]]

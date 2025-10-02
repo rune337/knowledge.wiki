@@ -1,2 +1,2 @@
-*[[home]]
-  *[[MAC virtual boxホストオンリーアダプタ]]
+* [[home]]
+  * [[MAC virtual boxホストオンリーアダプタ]]

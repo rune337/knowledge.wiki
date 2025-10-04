@@ -74,7 +74,7 @@ mysql> show databases;
 
 テーブルから全データ取得
 ```
-SELECT * FROM `users`;
+SELECT * FROM `databaseName`;
 ```
 
 

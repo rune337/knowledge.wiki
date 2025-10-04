@@ -72,7 +72,7 @@ mysql> show databases;
 ```
 
 
-データインポート
+# データインポート
 ###  1. 前提条件
 MySQL 8.x 系<br/>
 CSV ファイルが /var/lib/mysql-files/ に配置されている<br/>

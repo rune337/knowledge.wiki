@@ -55,6 +55,18 @@ create database　databaseName;
 
 ```
 実行結果
-create database acts_output;
+mysql> create database acts_output;
 Query OK, 1 row affected (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| acts_output        |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.01 sec)
 ```

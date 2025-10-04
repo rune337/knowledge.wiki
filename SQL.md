@@ -46,3 +46,15 @@ mysql> show databases;
 
 mysql> 
 ```
+
+
+データベース作成
+``
+create database　databaseName
+```
+
+```
+実行結果
+create database acts_output;
+Query OK, 1 row affected (0.01 sec)
+```

@@ -170,7 +170,7 @@ sudo chmod 755 /var/lib/mysql-files<br/>
 
 ALTER TABLE acts_output MODIFY COLUMN action TEXT;<br/>
 (d) 改行や囲み文字で失敗<br/>
-→ 改行コード変換 + OPTIONALLY ENCLOSED BY '"' 指定
+→ 改行コード変換 + OPTIONALLY ENCLOSED BY '"' 指定<br/><br/>
 
 ### 7. 成功確認<br/>
 ```
@@ -182,6 +182,7 @@ SELECT COUNT(*) FROM acts_output;
 |   142565 |
 +----------+
 ```
+<br/>
 
 ### 8. 次回以降のポイント<br/>
 改行コード変換は必須チェック<br/>

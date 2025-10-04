@@ -172,7 +172,7 @@ ALTER TABLE acts_output MODIFY COLUMN action TEXT;<br/>
 (d) 改行や囲み文字で失敗<br/>
 → 改行コード変換 + OPTIONALLY ENCLOSED BY '"' 指定
 
-7. 成功確認<br/>
+### 7. 成功確認<br/>
 ```
 SELECT COUNT(*) FROM acts_output;
 例：
@@ -183,7 +183,7 @@ SELECT COUNT(*) FROM acts_output;
 +----------+
 ```
 
-8. 次回以降のポイント<br/>
+### 8. 次回以降のポイント<br/>
 改行コード変換は必須チェック<br/>
 OPTIONALLY ENCLOSED BY '"' を必ず指定<br/>
 カラム型の長さに注意<br/>

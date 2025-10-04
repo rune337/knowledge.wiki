@@ -50,7 +50,7 @@ mysql>
 
 データベース作成
 ```
-create database　databaseName
+create database　databaseName;
 ```
 
 ```

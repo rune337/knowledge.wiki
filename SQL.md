@@ -7,6 +7,7 @@ mysql -u root -p<br/>
 ```
 
 ```
+実行結果
 mysql -u root -p
 Enter password: 
 Welcome to the MySQL monitor.  Commands end with ; or \g.

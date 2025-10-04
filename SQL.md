@@ -91,7 +91,7 @@ id,mn_id,time,sub,action
 注意<br/>
 カンマ区切り<br/>
 囲み文字 " " がある場合がある<br/>
-改行コードはUNIX形式が望ましい<br/><br/>### 
+改行コードはUNIX形式が望ましい<br/><br/>
 
 ### 3. 改行コードを統一
 Windows環境などから作られたCSVはCRLF改行の場合があります。<br/>

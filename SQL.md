@@ -70,6 +70,12 @@ mysql> show databases;
 +--------------------+
 5 rows in set (0.01 sec)
 ```
+<br/>
+
+テーブルから全データ取得
+```
+SELECT * FROM `users`;
+```
 
 
 # データインポート

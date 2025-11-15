@@ -230,3 +230,18 @@ dnf list installed | grep mod_ssl
 ss -tulpn | grep httpd
 sudo firewall-cmd --list-all
 ```
+
+http許可
+```
+firewall-cmd --zone=public --add-service=http --permanent
+```
+
+https許可
+```
+firewall-cmd --zone=public --add-service=https --permanent
+```
+
+firewall再起動
+```
+firewall-cmd --reload
+```

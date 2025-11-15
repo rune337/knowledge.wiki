@@ -200,8 +200,13 @@ authorityKeyIdentifier = keyid:always,issuer:always
 https://obsd.solutions/ja/blog/2023/05/05/libressl-error-due-to-missing-v3_ca-in-extension/
 
 
+コマンド
+openssl ca -config /root/ca/openssl.cnf
+-extensions server_cert -days 375 -notext -md sha256
+-in /path/to/server.csr.pem
+-out /path/to/server.cert.pem
 
-openssl ca -config /root/ca/openssl.cnf     -extensions server_cert -days 375 -notext -md sha256     -in /path/to/server.csr.pem -out /path/to/server.cert.pem
+エラー
 Using configuration from /root/ca/openssl.cnf
 Could not open file or uri for loading CA private key from ~/ca/private/ca.key.pem: No such file or directory
 

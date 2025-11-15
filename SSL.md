@@ -194,7 +194,7 @@ sudo chown root:root /etc/httpd/ssl/server.cert.pem /etc/httpd/ssl/server.key.pe
 Error checking x509 extension section v3_ca
 openssl.cnfに[ v3_ca ] セクションを追加する
 
-``
+```
 + [ v3_ca ]
 + basicConstraints = critical,CA:TRUE
 + subjectKeyIdentifier = hash

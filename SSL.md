@@ -182,7 +182,7 @@ openssl ca -config /root/ca/openssl.cnf
 -in /path/to/server.csr.pem
 -out /path/to/server.cert.pem
 
-エラー</br>
+エラー <br>
 Using configuration from /root/ca/openssl.cnf
 Could not open file or uri for loading CA private key from ~/ca/private/ca.key.pem: No such file or directory
 

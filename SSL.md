@@ -119,10 +119,15 @@ yum install mod_ssl
 場所を記載
 vi /etc/httpd/conf.d/ssl.conf
 
+Listen 443 https
+<VirtualHost _default_:443>
+SSLEngine on
 # SSLCertificateFile /etc/pki/tls/certs/localhost.crt
 SSLCertificateFile /etc/httpd/conf/ssl.crt/server.cert.pem
 # SSLCertificateKeyFile /etc/pki/tls/private/localhost.key
 SSLCertificateKeyFile /etc/httpd/conf/ssl.key/server.key.pem
+</VirtualHost>
+
 ```
 
 ```
@@ -133,24 +138,7 @@ sudo systemctl restart httpd
 
 
 
-apacheのsslモジュールをインストール
 
-sudo dnf install mod_ssl -y
-
-ls /etc/httpd/conf.d/ssl.conf
-
-
-rootのホームディレクトリにおいたままだとapacheはアクセスできないので、移動させる
-ディレクトリを作る
-
-
-/etc/httpd/ssl/
-
-mkdir -p /etc/httpd/ssl
-
-
-mv /root/server.cert.pem /etc/httpd/ssl/
-mv /root/server.key.pem /etc/httpd/ssl/
 
 
 /etc/httpd/conf.d/ssl.confを変更

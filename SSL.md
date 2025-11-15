@@ -1,8 +1,9 @@
 サーバー 1: CA サーバー (例: 192.168.3.17)
 
 CA 設定と自己署名証明書の作成
-192.168.3.17 サーバーで認証局 (CA) を作成します。
+192.168.3.17 サーバーで認証局 (CA) を作成
 
+```
 (1) CA のディレクトリ作成
 mkdir -p ~/ca/{certs,crl,newcerts,private}
 chmod 700 ~/ca/private
@@ -52,10 +53,11 @@ openssl req -config ~/ca/openssl.cnf \
     -key ~/ca/private/ca.key.pem \
     -new -x509 -days 3650 -sha256 -extensions v3_ca \
     -out ~/ca/certs/ca.cert.pem
-
+```
 
 サーバー 2: サーバー証明書の作成 (例: 192.168.3.18)
 
+```
 (1) サーバー秘密鍵の作成
 openssl genrsa -out server.key.pem 2048
 chmod 400 server.key.pem
@@ -99,6 +101,7 @@ keyUsage = critical, digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
 subjectKeyIdentifier = hash
 authorityKeyIdentifier = keyid,issuer
+```
 
 ディレクトリcsrを作って/root/ca/csr/におく
 server.csr.pemをおく

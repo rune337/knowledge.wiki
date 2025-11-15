@@ -96,13 +96,13 @@ server.csr.pemは192.168.3.17から持ってくる時においたディレクト
 ```
 
 サーバー 2: サーバー証明書のインストール (192.168.3.18)
-
-```
 192.168.3.18 サーバーに作成したサーバー証明書と秘密鍵を配置します。
 
+```
 (1) サーバー証明書と秘密鍵の配置
 server.cert.pem と server.key.pem を適切な場所に配置します。
 192.168.3.17で作られたserver.cert.pemを192.168.3.18に送る
+```
 
 ```
 秘密鍵とサーバ証明書を配置するディレクトリを作る
@@ -125,12 +125,11 @@ SSLCertificateFile /etc/httpd/conf/ssl.crt/server.cert.pem
 SSLCertificateKeyFile /etc/httpd/conf/ssl.key/server.key.pem
 ```
 
+```
 (2) サーバーの再起動
-bash
-コードをコピーする
-sudo systemctl restart nginx
+sudo systemctl restart httpd
 これで、192.168.3.18 サーバーがSSL証明書で保護されるようになります。
-
+```
 
 
 

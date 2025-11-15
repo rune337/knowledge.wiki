@@ -167,9 +167,9 @@ sudo setsebool -P httpd_read_user_content 1
 
 
 パーミッション所有者
-sudo chmod 644 /etc/httpd/ssl/server.cert.pem
-sudo chmod 600 /etc/httpd/ssl/server.key.pem
-sudo chown root:root /etc/httpd/ssl/server.cert.pem /etc/httpd/ssl/server.key.pem
+sudo chmod 644  /etc/httpd/conf/ssl.crt/server.cert.pem 
+sudo chmod 644  /etc/httpd/conf/ssl.key/server.key.pem 
+sudo chown root:root  /etc/httpd/conf/ssl.crt/server.cert.pem  /etc/httpd/conf/ssl.key/server.key.pem
 ```
 
 

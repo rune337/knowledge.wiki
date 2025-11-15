@@ -140,11 +140,9 @@ sudo systemctl restart httpd
 
 
 
-
+```
+https設定項目
 /etc/httpd/conf.d/ssl.confを変更
-
-
-
 SSLCertificateFile /etc/pki/tls/certs/localhost.crt
 #SSLCertificateKeyFile /etc/pki/tls/private/localhost.key
 ↓
@@ -154,18 +152,15 @@ SSLCertificateKeyFile /etc/httpd/ssl/server.key.pem
 
 
 selinuxを許可
-
 sudo restorecon -Rv /etc/httpd/ssl/
 sudo setsebool -P httpd_read_user_content 1
-
 
 
 パーミッション所有者
 sudo chmod 644 /etc/httpd/ssl/server.cert.pem
 sudo chmod 600 /etc/httpd/ssl/server.key.pem
 sudo chown root:root /etc/httpd/ssl/server.cert.pem /etc/httpd/ssl/server.key.pem
-
-
+```
 
 
 エラー

@@ -45,6 +45,12 @@ string_mask       = utf8only
 [ req_distinguished_name ]
 commonName        = Common Name (eg, YOUR name)
 commonName_default = My Root CA
+
+[ v3_ca ]
+basicConstraints = critical,CA:TRUE
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always,issuer:always
+
 EOF
 
 

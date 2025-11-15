@@ -4,6 +4,9 @@ CA 設定と自己署名証明書の作成
 192.168.3.17 サーバーで認証局 (CA) を作成
 
 ```
+yum install openssl
+
+
 (1) CA のディレクトリ作成
 mkdir -p ~/ca/{certs,crl,newcerts,private}
 chmod 700 ~/ca/private

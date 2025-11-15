@@ -139,7 +139,7 @@ sudo systemctl restart httpd
 
 
 
-
+エラー直す時
 ```
 https設定項目
 /etc/httpd/conf.d/ssl.confを変更

@@ -109,6 +109,7 @@ server.cert.pem と server.key.pem を適切な場所に配置します。
 
 例えば、Nginx を使用している場合、以下のように設定します。
 
+```
 server {
     listen 443 ssl;
     server_name 192.168.3.18;
@@ -122,6 +123,7 @@ server {
         index index.html;
     }
 }
+```
 
 (2) サーバーの再起動
 bash

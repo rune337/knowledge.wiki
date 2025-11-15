@@ -121,6 +121,15 @@ server {
         index index.html;
     }
 }
+
+
+秘密鍵とサーバ証明書を配置するディレクトリを作る
+mkdir /etc/httpd/conf/ssl.key
+mkdir /etc/httpd/conf/ssl.crt
+
+秘密鍵とサーバ証明書を移動する
+mv server.key /etc/httpd/conf/ssl.key/
+mv server.crt /etc/httpd/conf/ssl.crt/
 ```
 
 (2) サーバーの再起動

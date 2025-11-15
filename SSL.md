@@ -1,0 +1,181 @@
+サーバー 1: CA サーバー (例: 192.168.3.17)
+
+CA 設定と自己署名証明書の作成
+192.168.3.17 サーバーで認証局 (CA) を作成します。
+
+(1) CA のディレクトリ作成
+mkdir -p ~/ca/{certs,crl,newcerts,private}
+chmod 700 ~/ca/private
+touch ~/ca/index.txt
+echo 1000 > ~/ca/serial
+
+(2) OpenSSL 設定ファイルの作成
+cat > ~/ca/openssl.cnf <<EOF
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = ~/ca
+certs             = \$dir/certs
+crl_dir           = \$dir/crl
+new_certs_dir     = \$dir/newcerts
+database          = \$dir/index.txt
+serial            = \$dir/serial
+private_key       = \$dir/private/ca.key.pem
+certificate       = \$dir/certs/ca.cert.pem
+
+default_days      = 3650
+default_md        = sha256
+preserve          = no
+policy            = policy_strict
+
+[ policy_strict ]
+commonName        = supplied
+
+[ req ]
+default_bits      = 2048
+distinguished_name = req_distinguished_name
+string_mask       = utf8only
+
+[ req_distinguished_name ]
+commonName        = Common Name (eg, YOUR name)
+commonName_default = My Root CA
+EOF
+
+
+(3) CA 秘密鍵と自己署名証明書の作成
+openssl genrsa -aes256 -out ~/ca/private/ca.key.pem 4096
+
+chmod 400 ~/ca/private/ca.key.pem
+
+openssl req -config ~/ca/openssl.cnf \
+    -key ~/ca/private/ca.key.pem \
+    -new -x509 -days 3650 -sha256 -extensions v3_ca \
+    -out ~/ca/certs/ca.cert.pem
+
+
+サーバー 2: サーバー証明書の作成 (例: 192.168.3.18)
+
+(1) サーバー秘密鍵の作成
+openssl genrsa -out server.key.pem 2048
+chmod 400 server.key.pem
+
+(2) サーバー証明書署名要求 (CSR) の作成
+サーバー証明書を作成する際に、CN（Common Name）にはそのサーバーのホスト名やIPアドレスを記入します。ここでは 192.168.3.18 を使います。
+openssl req -new -key server.key.pem -out server.csr.pem -subj "/CN=192.168.3.18"
+
+(3)192.168.3.17に192.168.3.18のserver.csr.pemを送る
+
+(4)
+ CA での署名（CA サーバーで署名）
+192.168.3.17 サーバーで以下のコマンドを実行して、192.168.3.18 のCSRを署名します。
+
+openssl ca -config ~/ca/openssl.cnf \
+    -extensions server_cert -days 375 -notext -md sha256 \
+    -in /path/to/server.csr.pem -out /path/to/server.cert.pem
+chmod 444 /path/to/server.cert.pem
+注: server.csr.pem ファイルは 192.168.3.18 で作成され、その後、CA サーバー（192.168.3.17）で署名されます。
+
+エラーこれ？
+openssl ca -config /root/ca/openssl.cnf \
+    -extensions server_cert -days 375 \
+    -md sha256 \
+    -in /root/ca/csr/server.csr.pem -out /root/ca/certs/server.cert.pem
+
+
+/root/ca/openssl.cnf
+
+修正
+dir               = ~/ca
+↓
+dir               = /root/ca
+
+
+追記
+[ server_cert ]
+basicConstraints = CA:FALSE
+nsCertType = server
+keyUsage = critical, digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer
+
+ディレクトリcsrを作って/root/ca/csr/におく
+server.csr.pemをおく
+
+サーバー 2: サーバー証明書のインストール (192.168.3.18)
+192.168.3.18 サーバーに作成したサーバー証明書と秘密鍵を配置します。
+
+(1) サーバー証明書と秘密鍵の配置
+server.cert.pem と server.key.pem を適切な場所に配置します。
+192.168.3.17で作られたserver.cert.pemを192.168.3.18に送る
+
+例えば、Nginx を使用している場合、以下のように設定します。
+
+bash
+コードをコピーする
+server {
+    listen 443 ssl;
+    server_name 192.168.3.18;
+
+    ssl_certificate     /path/to/server.cert.pem;
+    ssl_certificate_key /path/to/server.key.pem;
+    ssl_trusted_certificate /path/to/ca.cert.pem;
+
+    location / {
+        root /var/www/html;
+        index index.html;
+    }
+}
+(2) サーバーの再起動
+bash
+コードをコピーする
+sudo systemctl restart nginx
+これで、192.168.3.18 サーバーがSSL証明書で保護されるようになります。
+
+
+
+
+apacheのsslモジュールをインストール
+
+sudo dnf install mod_ssl -y
+
+ls /etc/httpd/conf.d/ssl.conf
+
+
+rootのホームディレクトリにおいたままだとapacheはアクセスできないので、移動させる
+ディレクトリを作る
+
+
+/etc/httpd/ssl/
+
+mkdir -p /etc/httpd/ssl
+
+
+mv /root/server.cert.pem /etc/httpd/ssl/
+mv /root/server.key.pem /etc/httpd/ssl/
+
+
+/etc/httpd/conf.d/ssl.confを変更
+
+
+
+SSLCertificateFile /etc/pki/tls/certs/localhost.crt
+#SSLCertificateKeyFile /etc/pki/tls/private/localhost.key
+↓
+
+SSLCertificateFile /etc/httpd/ssl/server.cert.pem
+SSLCertificateKeyFile /etc/httpd/ssl/server.key.pem
+
+
+selinuxを許可
+
+sudo restorecon -Rv /etc/httpd/ssl/
+sudo setsebool -P httpd_read_user_content 1
+
+
+
+パーミッション所有者
+sudo chmod 644 /etc/httpd/ssl/server.cert.pem
+sudo chmod 600 /etc/httpd/ssl/server.key.pem
+sudo chown root:root /etc/httpd/ssl/server.cert.pem /etc/httpd/ssl/server.key.pem

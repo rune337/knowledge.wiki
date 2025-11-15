@@ -91,17 +91,6 @@ openssl ca -config ~/ca/openssl.cnf \
 chmod 444 /path/to/server.cert.pem
 注: server.csr.pem ファイルは 192.168.3.18 で作成され、その後、CA サーバー（192.168.3.17）で署名されます。
 
-
-
-
-追記
-[ server_cert ]
-basicConstraints = CA:FALSE
-nsCertType = server
-keyUsage = critical, digitalSignature, keyEncipherment
-extendedKeyUsage = serverAuth
-subjectKeyIdentifier = hash
-authorityKeyIdentifier = keyid,issuer
 ```
 
 ディレクトリcsrを作って/root/ca/csr/におく
@@ -216,3 +205,18 @@ dir               = ~/ca
 ↓
 dir               = /root/ca
 ```
+
+
+Error checking certificate extension config section server_cert
+
+```
+~/ca/openssl.cnfに追記
+[ server_cert ]
+basicConstraints = CA:FALSE
+nsCertType = server
+keyUsage = critical, digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer
+```
+

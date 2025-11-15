@@ -20,7 +20,7 @@ cat > ~/ca/openssl.cnf <<EOF
 default_ca = CA_default
 
 [ CA_default ]
-dir               = ~/ca
+dir               = /root/ca
 certs             = \$dir/certs
 crl_dir           = \$dir/crl
 new_certs_dir     = \$dir/newcerts

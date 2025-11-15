@@ -165,7 +165,8 @@ sudo chown root:root /etc/httpd/ssl/server.cert.pem /etc/httpd/ssl/server.key.pe
 
 エラー<br/>
 Error checking x509 extension section v3_ca<br/>
-openssl.cnfに[ v3_ca ] セクションを追加する
+openssl.cnfに[ v3_ca ] セクションを追加する<br/>
+https://obsd.solutions/ja/blog/2023/05/05/libressl-error-due-to-missing-v3_ca-in-extension/
 
 ```
 [ v3_ca ]
@@ -173,7 +174,7 @@ basicConstraints = critical,CA:TRUE
 subjectKeyIdentifier = hash
 authorityKeyIdentifier = keyid:always,issuer:always
 ```
-https://obsd.solutions/ja/blog/2023/05/05/libressl-error-due-to-missing-v3_ca-in-extension/
+
 
 ```
 コマンド

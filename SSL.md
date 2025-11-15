@@ -87,9 +87,11 @@ openssl req -new -key server.key.pem -out server.csr.pem -subj "/CN=192.168.3.18
 
 openssl ca -config ~/ca/openssl.cnf \
     -extensions server_cert -days 375 -notext -md sha256 \
-    -in /path/to/server.csr.pem -out /path/to/server.cert.pem
+    -in server.csr.pem -out server.cert.pem
 chmod 444 /path/to/server.cert.pem
 注: server.csr.pem ファイルは 192.168.3.18 で作成され、その後、CA サーバー（192.168.3.17）で署名されます。
+
+server.csr.pemは192.168.3.17から持ってくる時においたディレクトリを指定
 
 ```
 

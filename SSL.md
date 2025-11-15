@@ -163,8 +163,8 @@ sudo chown root:root /etc/httpd/ssl/server.cert.pem /etc/httpd/ssl/server.key.pe
 ```
 
 
-エラー
-Error checking x509 extension section v3_ca
+エラー<br/>
+Error checking x509 extension section v3_ca<br/>
 openssl.cnfに[ v3_ca ] セクションを追加する
 
 ```
@@ -193,7 +193,7 @@ dir               = ~/ca
 dir               = /root/ca
 ```
 
-
+エラー<br/>
 Error checking certificate extension config section server_cert
 
 ```

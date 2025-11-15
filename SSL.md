@@ -91,19 +91,7 @@ openssl ca -config ~/ca/openssl.cnf \
 chmod 444 /path/to/server.cert.pem
 注: server.csr.pem ファイルは 192.168.3.18 で作成され、その後、CA サーバー（192.168.3.17）で署名されます。
 
-エラーこれ？
-openssl ca -config /root/ca/openssl.cnf \
-    -extensions server_cert -days 375 \
-    -md sha256 \
-    -in /root/ca/csr/server.csr.pem -out /root/ca/certs/server.cert.pem
 
-
-/root/ca/openssl.cnf
-
-修正
-dir               = ~/ca
-↓
-dir               = /root/ca
 
 
 追記
@@ -210,3 +198,16 @@ subjectKeyIdentifier = hash
 authorityKeyIdentifier = keyid:always,issuer:always
 ```
 https://obsd.solutions/ja/blog/2023/05/05/libressl-error-due-to-missing-v3_ca-in-extension/
+
+
+
+openssl ca -config /root/ca/openssl.cnf     -extensions server_cert -days 375 -notext -md sha256     -in /path/to/server.csr.pem -out /path/to/server.cert.pem
+Using configuration from /root/ca/openssl.cnf
+Could not open file or uri for loading CA private key from ~/ca/private/ca.key.pem: No such file or directory
+
+```
+ ~/ca/openssl.cnfを修正
+dir               = ~/ca
+↓
+dir               = /root/ca
+```

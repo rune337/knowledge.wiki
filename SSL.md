@@ -209,7 +209,10 @@ authorityKeyIdentifier = keyid,issuer
 ```
 
 コマンド<br/>
+```
 sudo ss -tulpn | grep :443
 httpd -M | grep ssl
 dnf list installed | grep mod_ssl
 ss -tulpn | grep httpd
+sudo firewall-cmd --list-all
+```

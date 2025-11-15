@@ -170,6 +170,30 @@ sudo setsebool -P httpd_read_user_content 1
 chmod 600 /etc/httpd/conf/ssl.key/server.key.pem
 chmod 644 /etc/httpd/conf/ssl.crt/server.cert.pem
 sudo chown root:root  /etc/httpd/conf/ssl.crt/server.cert.pem  /etc/httpd/conf/ssl.key/server.key.pem
+
+almalinuxの時
+restorecon -Rv /etc/httpd/conf/ssl.key/
+restorecon -Rv /etc/httpd/conf/ssl.crt/
+
+Apache は SELinux が有効な環境（AlmaLinux / CentOS / RHEL 系）では
+ファイルのパーミッションだけでなく、SELinuxコンテキストもチェック します。
+作成した証明書・鍵ファイルは、
+普通に cp や mv した場合、SELinux のラベルが正しく付きません。
+-rw------- root root unconfined_u:object_r:default_t:s0 server.key.pem
+のように default_t のままになっていたりします。
+これは Apache から見て「不正なファイル扱い」です。
+Apache（httpd）は SSL 読み込み時に次のポリシーでブロックします：
+🚫 SELinux が “default_t の鍵ファイル” を拒否する
+→ SSLCertificateFile does not exist or is empty （実際には存在するが SELinux によりアクセス拒否）
+✔ ディレクトリの正しい SELinux ポリシーを読み取り
+✔ 必要なファイルに正しいラベルを付け直す
+結果、鍵ファイルには次が付く：
+system_u:object_r:httpd_config_t:s0
+証明書にも：
+system_u:object_r:httpd_config_t:s0
+Apache がアクセス OK と認めるラベルです。
+
+
 ```
 
 
@@ -177,10 +201,6 @@ sudo chown root:root  /etc/httpd/conf/ssl.crt/server.cert.pem  /etc/httpd/conf/s
 Error checking x509 extension section v3_ca<br/>
 openssl.cnfに[ v3_ca ] セクションを追加する<br/>
 https://obsd.solutions/ja/blog/2023/05/05/libressl-error-due-to-missing-v3_ca-in-extension/
-
-almalinuc
-restorecon -Rv /etc/httpd/conf/ssl.key/
-restorecon -Rv /etc/httpd/conf/ssl.crt/
 
 ```
 [ v3_ca ]

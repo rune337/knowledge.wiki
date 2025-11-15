@@ -195,9 +195,9 @@ Error checking x509 extension section v3_ca
 openssl.cnfに[ v3_ca ] セクションを追加する
 
 ```
-+ [ v3_ca ]
-+ basicConstraints = critical,CA:TRUE
-+ subjectKeyIdentifier = hash
-+ authorityKeyIdentifier = keyid:always,issuer:always
+[ v3_ca ]
+basicConstraints = critical,CA:TRUE
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always,issuer:always
 ```
 https://obsd.solutions/ja/blog/2023/05/05/libressl-error-due-to-missing-v3_ca-in-extension/

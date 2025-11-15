@@ -68,6 +68,9 @@ openssl req -config ~/ca/openssl.cnf \
 サーバー 2: サーバー証明書の作成 (例: 192.168.3.18)
 
 ```
+事前準備
+yum install openssl
+
 (1) サーバー秘密鍵の作成
 openssl genrsa -out server.key.pem 2048
 chmod 400 server.key.pem

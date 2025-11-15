@@ -103,26 +103,8 @@ server.csr.pemは192.168.3.17から持ってくる時においたディレクト
 (1) サーバー証明書と秘密鍵の配置
 server.cert.pem と server.key.pem を適切な場所に配置します。
 192.168.3.17で作られたserver.cert.pemを192.168.3.18に送る
-```
-
-例えば、Nginx を使用している場合、以下のように設定します。
 
 ```
-server {
-    listen 443 ssl;
-    server_name 192.168.3.18;
-
-    ssl_certificate     /path/to/server.cert.pem;
-    ssl_certificate_key /path/to/server.key.pem;
-    ssl_trusted_certificate /path/to/ca.cert.pem;
-
-    location / {
-        root /var/www/html;
-        index index.html;
-    }
-}
-
-
 秘密鍵とサーバ証明書を配置するディレクトリを作る
 mkdir /etc/httpd/conf/ssl.key
 mkdir /etc/httpd/conf/ssl.crt
@@ -130,6 +112,17 @@ mkdir /etc/httpd/conf/ssl.crt
 秘密鍵とサーバ証明書を移動する
 mv server.key.pem /etc/httpd/conf/ssl.key
 mv server.cert.pem  /etc/httpd/conf/ssl.crt
+
+モジュールのインストール
+yum install mod_ssl
+
+場所を記載
+vi /etc/httpd/conf.d/ssl.conf
+
+# SSLCertificateFile /etc/pki/tls/certs/localhost.crt
+SSLCertificateFile /etc/httpd/conf/ssl.crt/server.cert.pem
+# SSLCertificateKeyFile /etc/pki/tls/private/localhost.key
+SSLCertificateKeyFile /etc/httpd/conf/ssl.key/server.key.pem
 ```
 
 (2) サーバーの再起動

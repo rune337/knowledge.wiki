@@ -1,10 +1,10 @@
-DNSサーバー（BIND）を設定する
-1台目の仮想マシンをプライマリDNSサーバー（master）、2台目をセカンダリDNSサーバー（slave）
+# DNSサーバー（BIND）を設定する
+## 1台目の仮想マシンをプライマリDNSサーバー（master）、2台目をセカンダリDNSサーバー（slave）
 
-前提条件
-linux仮想マシン2台
-rootユーザーまたはsudo権限を持つユーザー
-bindとbind-utilsパッケージをインストール済み
+### 前提条件
+> linux仮想マシン2台
+> rootユーザーまたはsudo権限を持つユーザー
+> bindとbind-utilsパッケージをインストール済み
 
 
 ```

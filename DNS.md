@@ -1,13 +1,13 @@
-CentOSで2台の仮想マシンを使ってDNSサーバー（BIND）を設定するには、次の手順に従ってください。
-ここでは、1台目の仮想マシンをプライマリDNSサーバー（master）、2台目をセカンダリDNSサーバー（slave）として設定します。
+DNSサーバー（BIND）を設定する
+1台目の仮想マシンをプライマリDNSサーバー（master）、2台目をセカンダリDNSサーバー（slave）
 
 前提条件
-CentOS 7または8がインストールされた仮想マシン2台
+linux仮想マシン2台
 rootユーザーまたはsudo権限を持つユーザー
 bindとbind-utilsパッケージをインストール済み
 
 
-
+```
 0. BINDのインストール
 両方のサーバーにBINDをインストールします。
 
@@ -148,4 +148,5 @@ domain abc.test
 nameserver 192.168.3.27
 nameserver 192.168.3.28
 #nameserver 8.8.8.8
+```
 

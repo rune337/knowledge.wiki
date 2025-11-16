@@ -6,3 +6,4 @@
 [[github操作メモ]]<br/>
 [[sql]]<br/>
 [[SSL]]
+[[DNS]]

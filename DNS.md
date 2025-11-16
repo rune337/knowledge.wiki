@@ -2,9 +2,9 @@
 ## 1台目の仮想マシンをプライマリDNSサーバー（master）、2台目をセカンダリDNSサーバー（slave）
 
 ### 前提条件
-> linux仮想マシン2台
-> rootユーザーまたはsudo権限を持つユーザー
-> bindとbind-utilsパッケージをインストール済み
+linux仮想マシン2台<br/>
+rootユーザーまたはsudo権限を持つユーザー<br/>
+bindとbind-utilsパッケージをインストール済み<br/>
 
 
 ```

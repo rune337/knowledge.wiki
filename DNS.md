@@ -11,6 +11,8 @@ bindとbind-utilsパッケージをインストール済み<br/>
 0. BINDのインストール
 両方のサーバーにBINDをインストールします。
 
+yum install bind
+
 1. プライマリDNSサーバー（VM1）の設定
 1.1 named.conf の編集
 まず、/etc/named.confを編集します。optionsブロックを含めた設定を行います。
@@ -20,12 +22,12 @@ sudo vi /etc/named.conf
 以下のように設定します。
 options {
     directory "/var/named";
-    listen-on port 53 { 192.168.1.1; 127.0.0.1; };  # プライマリサーバーのIPアドレス
+    listen-on port 53 { 192.168.3.1; 127.0.0.1; };  # プライマリサーバーのIPアドレス
     allow-query { any; };  # 全てのクライアントからのクエリを許可
     allow-transfer { 192.168.1.2; };  # セカンダリサーバーからのゾーン転送を許可
     recursion no;  # 再帰的クエリを無効化
-    dnssec-enable yes;  # DNSSECを有効化
-    dnssec-validation yes;  # DNSSEC検証を有効化
+    dnssec-enable yes;  # DNSSECを有効化 alamalinuxでは消す
+    dnssec-validation yes;  # DNSSEC検証を有効化 almalinuxでは消す
 };
 
 zone "example.com" IN {
@@ -52,10 +54,11 @@ $TTL 86400
     IN  NS      ns1.example.com.
     IN  NS      ns2.example.com.
 
-ns1 IN  A       192.168.1.1  # プライマリDNSサーバーのIP
-ns2 IN  A       192.168.1.2  # セカンダリDNSサーバーのIP
+ns1 IN  A       192.168.1.1  ; プライマリDNSサーバーのIP
+ns2 IN  A       192.168.1.2  ; セカンダリDNSサーバーのIP
 
-www IN  A       192.168.1.10
+@   IN  A       192.168.1.10 ;@はゾーンのルート example.comでアクセスした時のIP
+www IN  A       192.168.1.10 ; 名前解決したいIP www.example.comでアクセスした時のIP
 
 
 
@@ -111,6 +114,8 @@ dig @localhost example.com
 
 この手順を完了すると、2台の仮想マシンでBIND DNSサーバーが設定され、適切なオプションも含まれた設定が反映されます。
 
+ファイル再読み込み
+rndc reload
 
 
 名前解決させる方法

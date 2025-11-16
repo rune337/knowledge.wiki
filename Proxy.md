@@ -196,6 +196,11 @@ sudo squid -z
 サービス起動
 sudo systemctl enable --now squid
 sudo systemctl status squid
+
+ポート解放
+sudo firewall-cmd --add-port=3128/tcp --permanent
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all
 ```
 
 クライアント

@@ -1,1 +1,1 @@
-a
+yum install squid

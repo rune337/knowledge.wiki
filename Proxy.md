@@ -209,3 +209,37 @@ sudo firewall-cmd --list-all
 curl -x 192.168.56.4:3128 http://www.google.com
 curl -x 192.168.7.8:3128 http://www.google.com
 ```
+
+
+その他
+```
+特定のサブネットだけ許可
+acl localnet src 192.168.7.0/24
+http_access allow localnet
+http_access deny all
+
+キャッシュ設定
+cache_dir ufs /var/spool/squid 100 16 256
+maximum_object_size 10 MB
+
+Basic 認証（簡易ユーザー認証）
+auth_param basic program /usr/lib64/squid/basic_ncsa_auth /etc/squid/passwd
+auth_param basic children 5
+auth_param basic realm "Restricted Proxy"
+auth_param basic credentialsttl 2 hours
+
+/etc/squid/passwd にユーザー・パスワードを作成（htpasswd コマンド）
+
+フィルタリング
+URL フィルタやドメイン制限
+acl blocked_sites dstdomain .example.com
+http_access deny blocked_sites
+
+HTTPS 通信の透過プロキシ設定（optional）
+HTTPS をプロキシで中継（MITM 的に解読）する場合は SSL Bump を使用
+事前に自己署名証明書を作り、クライアントに配布する必要あり
+http_port 3128 ssl-bump cert=/etc/squid/ssl_cert/myCA.pem generate-host-certificates=on
+ssl_bump server-first all
+設定を誤るとブラウザで証明書エラーになるので注意
+
+```

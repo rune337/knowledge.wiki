@@ -1,7 +1,15 @@
+Proxyサーバ
 ```
+ホストオンリーネットワーク
+IP 192.168.56.4
+
+NAT
+IP 192.168.7.8
+
+インストール
 yum install squid
 
-
+アクセス許可追加
 cat /etc/squid/squid.conf
 #
 # Recommended minimum configuration:
@@ -178,5 +186,19 @@ refresh_pattern ^ftp:		1440	20%	10080
 refresh_pattern -i (/cgi-bin/|\?) 0	0%	0
 refresh_pattern .		0	20%	4320
 
+キャッシュディレクトリ初期化
+sudo squid -z
+2025/11/17 01:57:02| Processing Configuration File: /etc/squid/squid.conf (depth 0)
+2025/11/17 01:57:02| WARNING: (A) '192.168.7.0/24' is a subnetwork of (B) '192.168.0.0/16'
+2025/11/17 01:57:02| WARNING: because of this '192.168.7.0/24' is ignored to keep splay tree searching predictable
+2025/11/17 01:57:02| WARNING: You should probably remove '192.168.7.0/24' from the ACL named 'localnet'
 
+サービス起動
+sudo systemctl enable --now squid
+sudo systemctl status squid
+```
+
+クライアント
+```
+curl -x 192.168.3.50:3128 http://www.google.com
 ```

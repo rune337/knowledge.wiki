@@ -205,5 +205,7 @@ sudo firewall-cmd --list-all
 
 クライアント
 ```
-curl -x 192.168.3.50:3128 http://www.google.com
+どっちでもアクセスできる
+curl -x 192.168.56.4:3128 http://www.google.com
+curl -x 192.168.7.8:3128 http://www.google.com
 ```

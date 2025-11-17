@@ -166,6 +166,8 @@ smtpd_sender_restrictions = permit_mynetworks, reject_unknown_sender_domain, rej
 # FQDN で登録されていない場合は接続要求を拒否する
 smtpd_helo_restrictions = permit_mynetworks, reject_unknown_hostname, reject_non_fqdn_hostname, reject_invalid_hostname, permit
 
+smtp_host_lookup = native
+
 再起動
 systemctl restart postfix
 ```
@@ -247,3 +249,6 @@ mail
 みたいメールの数字1や2を押して本文確認
 終了はq
 ```
+
+
+https://www.server-world.info/query?os=CentOS_Stream_8&p=mail&f=1

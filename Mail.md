@@ -335,5 +335,12 @@ postqueue -f
 tail -f /var/log/maillog
 ```
 
+dig
+```
+yum install -y bind-utils
+
+dig srv.world mx
+```
+
 https://www.server-world.info/query?os=CentOS_Stream_8&p=mail&f=1
 https://qiita.com/sonarAIT/items/0576fadfa86534bd773e

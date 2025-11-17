@@ -307,6 +307,7 @@ mydestination = $myhostname, localhost.$mydomain, localhost, &mydomainの&mydoma
 
 mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain, srv.world, srv2.world
 ドメインも直接追加
+srv.world, srv2.worldを$mydomainに入れれば直接書かなくてもいい
 
 postfix再読み込み
 postfix reload

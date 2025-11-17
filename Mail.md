@@ -250,5 +250,29 @@ mail
 終了はq
 ```
 
+VMをコピー
+
+クライアント
+```
+postfixの設定のドメインの部分を1つ目のVMと同じならないよう変更
+vi /etc/postfix/main.cf
+
+myhostname = mail.srv2.world
+mydomain = srv2.world
+
+postfix再起動
+systemctl restart --now postfix
+
+ドメインの設定
+vi /etc/hosts
+
+192.168.56.5 srv.world
+192.168.56.6 srv2.world
+
+メールサーバにも名前解決できるように設定
+```
+
+
+
 
 https://www.server-world.info/query?os=CentOS_Stream_8&p=mail&f=1

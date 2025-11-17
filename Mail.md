@@ -106,7 +106,7 @@ inet_interfaces = all
 inet_protocols = ipv4
 
 # 183行目 : 追記
-mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain, srv.world, srv2.world
 
 # 283行目 : コメント解除して自ネットワークを追記
 mynetworks = 127.0.0.0/8, 192.168.56.0/24
@@ -264,15 +264,59 @@ postfix再起動
 systemctl restart --now postfix
 
 ドメインの設定
+メールサーバにも名前解決できるように設定
 vi /etc/hosts
 
 192.168.56.5 srv.world
 192.168.56.6 srv2.world
 
-メールサーバにも名前解決できるように設定
+サーバからクライアントへメール送信
+mail cent@srv2.world
+
+クラインとからサーバへメール送信
+mail cent@srv.world
+
+どっちにもメールソフト入れているので両方ともサーバではある
 ```
 
+メール届かない時
+```
+ mailq
+-Queue ID-  --Size-- ----Arrival Time---- -Sender/Recipient-------
+3F8A320534E3     329 Mon Nov 17 16:10:20  root@srv2.world
+             (connect to ns.srv.world[180.43.145.38]:25: Connection timed out)
+                                         cent@srv.world
 
+C41E220534EC     319 Mon Nov 17 16:11:46  root@srv2.world
+             (connect to ns.srv.world[180.43.145.38]:25: Connection timed out)
+                                         cent@srv.world
 
+-- 0 Kbytes in 2 Requests.
+
+(connect to ns.srv.world[180.43.145.38]:25: Connection timed out)
+Postfix は cent@srv.world を外部メールとして扱おうとしている
+宛先が FQDN なので、自分の mydestination に含まれていないと、Postfix は 外部配送 を試みます
+今の設定では Postfix が srv.world を自分宛として認識していない ため、外部に接続しようとしてタイムアウトしています
+
+main.cf の mydestination 設定を確認
+
+vi /etc/postfix/main.cf
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+
+mydestination = $myhostname, localhost.$mydomain, localhost, &mydomainの&mydomain$mydomainに修正
+
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain, srv.world, srv2.world
+ドメインも直接追加
+
+postfix再読み込み
+postfix reload
+
+メールキューをフラッシュ
+postqueue -f
+
+送った先で届いているか確認
+su - cent
+mail
+```
 
 https://www.server-world.info/query?os=CentOS_Stream_8&p=mail&f=1

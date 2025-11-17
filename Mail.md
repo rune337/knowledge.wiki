@@ -320,3 +320,4 @@ mail
 ```
 
 https://www.server-world.info/query?os=CentOS_Stream_8&p=mail&f=1
+https://qiita.com/sonarAIT/items/0576fadfa86534bd773e

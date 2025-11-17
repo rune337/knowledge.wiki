@@ -168,7 +168,7 @@ smtpd_helo_restrictions = permit_mynetworks, reject_unknown_hostname, reject_non
 
 再起動
 systemctl restart postfix
-``
+```
 
 IMAPサーバ構築
 ```

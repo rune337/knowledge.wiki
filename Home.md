@@ -8,5 +8,5 @@
 [[SSL]]<br/>
 [[DNS]]<br/>
 [[Proxy]]<br/>
-[[HomeBrew　インストール]]
+[[HomeBrew　インストール]]<br/>
 [[PHP]]

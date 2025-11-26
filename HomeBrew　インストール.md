@@ -548,4 +548,13 @@ Copyright (c) The PHP Group
 Built by Homebrew
 Zend Engine v4.5.0, Copyright (c) Zend Technologies
     with Zend OPcache v8.5.0, Copyright (c), by Zend Technologies
+
+サービス起動
+brew services start php
+
+==> Successfully started `php` (label: homebrew.mxcl.php)
+
+起動サービス一覧
+launchctl list | grep -i php
+16845	0	homebrew.mxcl.php
 ```

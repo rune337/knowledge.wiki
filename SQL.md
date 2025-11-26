@@ -1,11 +1,11 @@
 ログイン
+
 ```
 mysql -u ユーザ名 -p
 パスワード対話で入力
 ```
-
 ```
-mysql -u root -p<br/>
+mysql -u root -p
 ```
 
 ```

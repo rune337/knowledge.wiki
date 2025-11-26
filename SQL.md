@@ -214,3 +214,30 @@ content TEXT NOT NULL,
 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
+
+意味
+```
+CREATE TABLE IF NOT EXISTS posts
+「posts という名前のテーブルが存在しなければ作る」。
+
+id INT AUTO_INCREMENT PRIMARY KEY
+投稿ごとに 自動で連番ID を付ける。
+例：1, 2, 3, 4…
+
+title VARCHAR(255) NOT NULL
+タイトル（255文字以内）。
+NOT NULL → 空欄禁止。
+
+content TEXT NOT NULL
+本文（長文OK）。
+TEXT は数万文字以上入れられる。
+
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+投稿した瞬間の時刻を自動記録。
+
+ENGINE=InnoDB
+InnoDB ストレージエンジン（通常これ）。
+
+DEFAULT CHARSET=utf8mb4
+日本語・絵文字を安全に保存する文字コード設定。
+```

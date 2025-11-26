@@ -198,8 +198,19 @@ OPTIONALLY ENCLOSED BY '"' を必ず指定<br/>
 カラム型の長さに注意<br/>
 --secure-file-priv の制限を理解<br/>
 
+### 9 コマンドメモ
 
 データベース選択
 ```
  use wiki_db;
+```
+
+テーブル作成
+```
+CREATE TABLE IF NOT EXISTS posts (
+id INT AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(255) NOT NULL,
+content TEXT NOT NULL,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```

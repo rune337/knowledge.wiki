@@ -107,3 +107,11 @@ Homebrew の実行ファイル： /opt/homebrew/bin/brew
 /opt/homebrew/Caskroom
 /opt/homebrew/Frameworks
 ```
+
+
+パスを通す
+```
+echo >> /Users/amadeus/.zprofile
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/amadeus/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```

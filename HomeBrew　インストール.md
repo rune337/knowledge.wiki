@@ -558,3 +558,37 @@ brew services start php
 launchctl list | grep -i php
 16845	0	homebrew.mxcl.php
 ```
+
+Apacheとphp連携
+```
+サービス起動
+brew services start php
+
+Apache の設定ファイル /opt/homebrew/etc/httpd/httpd.conf に以下を追加
+※Apache から PHPを使うためにPHP-FPM のハンドラを追加している
+
+LoadModule php_module /opt/homebrew/opt/php/lib/httpd/modules/libphp.so
+<FilesMatch \.php$>
+    SetHandler application/x-httpd-php
+</FilesMatch>
+
+Apache 再起動
+brew services restart httpd
+
+Stopping `httpd`... (might take a while)
+==> Successfully stopped `httpd` (label: homebrew.mxcl.httpd)
+==> Successfully started `httpd` (label: homebrew.mxcl.httpd)
+
+ドキュメントルートで確認
+echo "<?php phpinfo(); ?>" > /opt/homebrew/var/www/index.php
+curl http://localhost/index.php
+```
+
+コマンド一覧
+```
+started なら PHP-FPM が起動中
+brew services list       
+Name  Status  User    File
+httpd started amadeus ~/Library/LaunchAgents/homebrew.mxcl.httpd.plist
+⭐︎php   started amadeus ~/Library/LaunchAgents/homebrew.mxcl.php.plist
+```

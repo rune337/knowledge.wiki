@@ -609,3 +609,19 @@ Listen 8080の行を確認
 8080の場合
 curl http://localhost:8080/index.php
 ```
+
+phpでsql有効か確認
+```
+php -m | grep pdo
+pdo_dblib
+pdo_mysql
+pdo_pgsql
+pdo_sqlite
+amadeus@AmadeusnoMacBook-Pro Wiki % 
+amadeus@AmadeusnoMacBook-Pro Wiki % 
+amadeus@AmadeusnoMacBook-Pro Wiki % php -m | grep mysql
+mysqli
+mysqlnd
+pdo_mysql
+amadeus@AmadeusnoMacBook-Pro Wiki % 
+```

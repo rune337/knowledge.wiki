@@ -539,4 +539,13 @@ To start php now and restart at login:
   brew services start php
 Or, if you don't want/need a background service you can just run:
   /opt/homebrew/opt/php/sbin/php-fpm --nodaemonize
+
+バージョン確認
+php -v
+
+PHP 8.5.0 (cli) (built: Nov 18 2025 08:02:20) (NTS)
+Copyright (c) The PHP Group
+Built by Homebrew
+Zend Engine v4.5.0, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.0, Copyright (c), by Zend Technologies
 ```

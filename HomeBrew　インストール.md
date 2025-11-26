@@ -224,3 +224,319 @@ brew services start httpd
 起動サービス確認
 launchctl list | grep -i httpd
 ```
+
+phpインストール
+```
+サービス起動確認
+launchctl list | grep -i php
+
+インストールリスト確認
+brew list | grep -i php
+
+phpインストール
+brew install php
+
+✔︎ JSON API cask.jws.json                                                                                                                                                                 [Downloaded   15.0MB/ 15.0MB]
+✔︎ JSON API formula.jws.json                                                                                                                                                              [Downloaded   31.7MB/ 31.7MB]
+==> Fetching downloads for: php
+✔︎ Bottle Manifest php (8.5.0)                                                                                                                                                            [Downloaded   66.1KB/ 66.1KB]
+✔︎ Bottle Manifest argon2 (20190702_1)                                                                                                                                                    [Downloaded   15.6KB/ 15.6KB]
+✔︎ Bottle argon2 (20190702_1)                                                                                                                                                             [Downloaded  507.0KB/507.0KB]
+✔︎ Bottle Manifest m4 (1.4.20)                                                                                                                                                            [Downloaded   11.7KB/ 11.7KB]
+✔︎ Bottle m4 (1.4.20)                                                                                                                                                                     [Downloaded  279.3KB/279.3KB]
+✔︎ Bottle Manifest autoconf (2.72)                                                                                                                                                        [Downloaded   19.7KB/ 19.7KB]
+✔︎ Bottle autoconf (2.72)                                                                                                                                                                 [Downloaded    1.1MB/  1.1MB]
+✔︎ Bottle Manifest libnghttp3 (1.13.1)                                                                                                                                                    [Downloaded    7.3KB/  7.3KB]
+✔︎ Bottle libnghttp3 (1.13.1)                                                                                                                                                             [Downloaded  187.4KB/187.4KB]
+✔︎ Bottle Manifest libngtcp2 (1.18.0)                                                                                                                                                     [Downloaded    9.3KB/  9.3KB]
+✔︎ Bottle libngtcp2 (1.18.0)                                                                                                                                                              [Downloaded  406.0KB/406.0KB]
+✔︎ Bottle Manifest libssh2 (1.11.1)                                                                                                                                                       [Downloaded   11.8KB/ 11.8KB]
+✔︎ Bottle libssh2 (1.11.1)                                                                                                                                                                [Downloaded  423.6KB/423.6KB]
+✔︎ Bottle Manifest rtmpdump (2.4-20151223_3)                                                                                                                                              [Downloaded   15.7KB/ 15.7KB]
+✔︎ Bottle rtmpdump (2.4-20151223_3)                                                                                                                                                       [Downloaded  182.2KB/182.2KB]
+✔︎ Bottle Manifest lz4 (1.10.0)                                                                                                                                                           [Downloaded   13.8KB/ 13.8KB]
+✔︎ Bottle Manifest xz (5.8.1)                                                                                                                                                             [Downloaded   14.5KB/ 14.5KB]
+✔︎ Bottle xz (5.8.1)                                                                                                                                                                      [Downloaded  748.1KB/748.1KB]
+✔︎ Bottle Manifest zstd (1.5.7)                                                                                                                                                           [Downloaded   16.2KB/ 16.2KB]
+✔︎ Bottle zstd (1.5.7)                                                                                                                                                                    [Downloaded  788.5KB/788.5KB]
+✔︎ Bottle Manifest curl (8.17.0)                                                                                                                                                          [Downloaded   20.8KB/ 20.8KB]
+✔︎ Bottle Manifest libtool (2.5.4)                                                                                                                                                        [Downloaded   13.8KB/ 13.8KB]
+✔︎ Bottle Manifest unixodbc (2.3.14)                                                                                                                                                      [Downloaded   10.2KB/ 10.2KB]
+✔︎ Bottle Manifest freetds (1.5.9)                                                                                                                                                        [Downloaded   14.0KB/ 14.0KB]
+✔︎ Bottle Manifest libpng (1.6.51)                                                                                                                                                        [Downloaded    8.5KB/  8.5KB]
+✔︎ Bottle Manifest freetype (2.14.1_1)                                                                                                                                                    [Downloaded    9.2KB/  9.2KB]
+✔︎ Bottle Manifest libunistring (1.4.1)                                                                                                                                                   [Downloaded    7.3KB/  7.3KB]
+✔︎ Bottle Manifest gettext (0.26_1)                                                                                                                                                       [Downloaded   13.8KB/ 13.8KB]
+✔︎ Bottle Manifest fontconfig (2.17.1)                                                                                                                                                    [Downloaded   17.3KB/ 17.3KB]
+✔︎ Bottle freetype (2.14.1_1)                                                                                                                                                             [Downloaded  991.0KB/991.0KB]
+✔︎ Bottle unixodbc (2.3.14)                                                                                                                                                               [Downloaded  594.6KB/594.6KB]
+✔︎ Bottle libpng (1.6.51)                                                                                                                                                                 [Downloaded  458.8KB/458.8KB]
+✔︎ Bottle libtool (2.5.4)                                                                                                                                                                 [Downloaded    1.1MB/  1.1MB]
+✔︎ Bottle Manifest giflib (5.2.2)                                                                                                                                                         [Downloaded   10.8KB/ 10.8KB]
+✔︎ Bottle Manifest highway (1.3.0)                                                                                                                                                        [Downloaded    9.7KB/  9.7KB]
+✔︎ Bottle Manifest imath (3.2.2)                                                                                                                                                          [Downloaded    7.4KB/  7.4KB]
+✔︎ Bottle curl (8.17.0)                                                                                                                                                                   [Downloaded    1.6MB/  1.6MB]
+✔︎ Bottle Manifest libtiff (4.7.1)                                                                                                                                                        [Downloaded   12.5KB/ 12.5KB]
+✔︎ Bottle lz4 (1.10.0)                                                                                                                                                                    [Downloaded  276.1KB/276.1KB]
+✔︎ Bottle fontconfig (2.17.1)                                                                                                                                                             [Downloaded  400.6KB/400.6KB]
+✔︎ Bottle Manifest little-cms2 (2.17)                                                                                                                                                     [Downloaded   15.1KB/ 15.1KB]
+✔︎ Bottle giflib (5.2.2)                                                                                                                                                                  [Downloaded  152.9KB/152.9KB]
+✔︎ Bottle Manifest libdeflate (1.25)                                                                                                                                                      [Downloaded    7.8KB/  7.8KB]
+✔︎ Bottle libunistring (1.4.1)                                                                                                                                                            [Downloaded    1.9MB/  1.9MB]
+✔︎ Bottle Manifest jpeg-turbo (3.1.2)                                                                                                                                                     [Downloaded   10.7KB/ 10.7KB]
+✔︎ Bottle highway (1.3.0)                                                                                                                                                                 [Downloaded  897.3KB/897.3KB]
+✔︎ Bottle imath (3.2.2)                                                                                                                                                                   [Downloaded  194.4KB/194.4KB]
+✔︎ Bottle Manifest openjph (0.25.3)                                                                                                                                                       [Downloaded   12.2KB/ 12.2KB]
+✔︎ Bottle Manifest openexr (3.4.4)                                                                                                                                                        [Downloaded   15.5KB/ 15.5KB]
+✔︎ Bottle jpeg-turbo (3.1.2)                                                                                                                                                              [Downloaded    1.1MB/  1.1MB]
+✔︎ Bottle libtiff (4.7.1)                                                                                                                                                                 [Downloaded    1.9MB/  1.9MB]
+✔︎ Bottle Manifest webp (1.6.0)                                                                                                                                                           [Downloaded   19.5KB/ 19.5KB]
+✔︎ Bottle Manifest jpeg-xl (0.11.1_3)                                                                                                                                                     [Downloaded   33.7KB/ 33.7KB]
+✔︎ Bottle freetds (1.5.9)                                                                                                                                                                 [Downloaded    3.2MB/  3.2MB]
+✔︎ Bottle little-cms2 (2.17)                                                                                                                                                              [Downloaded  433.1KB/433.1KB]
+✔︎ Bottle libdeflate (1.25)                                                                                                                                                               [Downloaded  113.3KB/113.3KB]
+✔︎ Bottle openjph (0.25.3)                                                                                                                                                                [Downloaded  158.0KB/158.0KB]
+✔︎ Bottle Manifest libvmaf (3.0.0)                                                                                                                                                        [Downloaded   11.8KB/ 11.8KB]
+✔︎ Bottle Manifest dav1d (1.5.2)                                                                                                                                                          [Downloaded    7.6KB/  7.6KB]
+✔︎ Bottle webp (1.6.0)                                                                                                                                                                    [Downloaded  903.0KB/903.0KB]
+✔︎ Bottle Manifest libavif (1.3.0)                                                                                                                                                        [Downloaded   27.8KB/ 27.8KB]
+✔︎ Bottle Manifest gmp (6.3.0)                                                                                                                                                            [Downloaded   13.3KB/ 13.3KB]
+✔︎ Bottle Manifest icu4c@78 (78.1)                                                                                                                                                        [Downloaded    9.7KB/  9.7KB]
+✔︎ Bottle Manifest aom (3.13.1)                                                                                                                                                           [Downloaded   32.2KB/ 32.2KB]
+✔︎ Bottle Manifest krb5 (1.22.1)                                                                                                                                                          [Downloaded   16.3KB/ 16.3KB]
+✔︎ Bottle Manifest gd (2.3.3_6)                                                                                                                                                           [Downloaded   36.2KB/ 36.2KB]
+✔︎ Bottle Manifest libpq (18.1)                                                                                                                                                           [Downloaded   16.5KB/ 16.5KB]
+✔︎ Bottle libvmaf (3.0.0)                                                                                                                                                                 [Downloaded    1.1MB/  1.1MB]
+✔︎ Bottle dav1d (1.5.2)                                                                                                                                                                   [Downloaded  364.6KB/364.6KB]
+✔︎ Bottle libavif (1.3.0)                                                                                                                                                                 [Downloaded  317.0KB/317.0KB]
+✔︎ Bottle gd (2.3.3_6)                                                                                                                                                                    [Downloaded  309.7KB/309.7KB]
+✔︎ Bottle gmp (6.3.0)                                                                                                                                                                     [Downloaded    1.0MB/  1.0MB]
+✔︎ Bottle Manifest libsodium (1.0.20)                                                                                                                                                     [Downloaded   10.8KB/ 10.8KB]
+✔︎ Bottle Manifest libzip (1.11.4)                                                                                                                                                        [Downloaded   14.4KB/ 14.4KB]
+✔︎ Bottle Manifest net-snmp (5.9.4)                                                                                                                                                       [Downloaded   16.3KB/ 16.3KB]
+✔︎ Bottle Manifest oniguruma (6.9.10)                                                                                                                                                     [Downloaded   10.0KB/ 10.0KB]
+✔︎ Bottle openexr (3.4.4)                                                                                                                                                                 [Downloaded    1.1MB/  1.1MB]
+✔︎ Bottle krb5 (1.22.1)                                                                                                                                                                   [Downloaded    1.3MB/  1.3MB]
+✔︎ Bottle libsodium (1.0.20)                                                                                                                                                              [Downloaded  307.8KB/307.8KB]
+✔︎ Bottle Manifest openldap (2.6.10_1)                                                                                                                                                    [Downloaded   34.7KB/ 34.7KB]
+✔︎ Bottle Manifest readline (8.3.1)                                                                                                                                                       [Downloaded   12.3KB/ 12.3KB]
+✔︎ Bottle Manifest sqlite (3.51.0)                                                                                                                                                        [Downloaded   11.4KB/ 11.4KB]
+✔︎ Bottle Manifest tidy-html5 (5.8.0)                                                                                                                                                     [Downloaded   14.3KB/ 14.3KB]
+✔︎ Bottle libzip (1.11.4)                                                                                                                                                                 [Downloaded  145.2KB/145.2KB]
+✔︎ Bottle readline (8.3.1)                                                                                                                                                                [Downloaded  758.2KB/758.2KB]
+✔︎ Bottle oniguruma (6.9.10)                                                                                                                                                              [Downloaded  460.7KB/460.7KB]
+✔︎ Bottle tidy-html5 (5.8.0)                                                                                                                                                              [Downloaded  838.0KB/838.0KB]
+✔︎ Bottle net-snmp (5.9.4)                                                                                                                                                                [Downloaded    3.9MB/  3.9MB]
+✔︎ Bottle sqlite (3.51.0)                                                                                                                                                                 [Downloaded    2.4MB/  2.4MB]
+✔︎ Bottle gettext (0.26_1)                                                                                                                                                                [Downloaded    9.6MB/  9.6MB]
+✔︎ Bottle aom (3.13.1)                                                                                                                                                                    [Downloaded    4.2MB/  4.2MB]
+✔︎ Bottle libpq (18.1)                                                                                                                                                                    [Downloaded    7.9MB/  7.9MB]
+✔︎ Bottle openldap (2.6.10_1)                                                                                                                                                             [Downloaded    3.1MB/  3.1MB]
+✔︎ Bottle jpeg-xl (0.11.1_3)                                                                                                                                                              [Downloaded   13.9MB/ 13.9MB]
+✔︎ Bottle php (8.5.0)                                                                                                                                                                     [Downloaded   28.2MB/ 28.2MB]
+✔︎ Bottle icu4c@78 (78.1)                                                                                                                                                                 [Downloaded   32.0MB/ 32.0MB]
+==> Installing dependencies for php: argon2, m4, autoconf, libnghttp3, libngtcp2, libssh2, rtmpdump, lz4, xz, zstd, curl, libtool, unixodbc, freetds, libpng, freetype, libunistring, gettext, fontconfig, jpeg-turbo, giflib, highway, imath, libtiff, little-cms2, libdeflate, openjph, openexr, webp, jpeg-xl, libvmaf, aom, dav1d, libavif, gd, gmp, icu4c@78, krb5, libpq, libsodium, libzip, net-snmp, oniguruma, openldap, readline, sqlite and tidy-html5
+==> Installing php dependency: argon2
+==> Pouring argon2--20190702_1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/argon2/20190702_1: 13 files, 703.6KB
+==> Installing php dependency: m4
+==> Pouring m4--1.4.20.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/m4/1.4.20: 14 files, 802.7KB
+==> Installing php dependency: autoconf
+==> Pouring autoconf--2.72.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/autoconf/2.72: 72 files, 3.8MB
+==> Installing php dependency: libnghttp3
+==> Pouring libnghttp3--1.13.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libnghttp3/1.13.1: 20 files, 593.6KB
+==> Installing php dependency: libngtcp2
+==> Pouring libngtcp2--1.18.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libngtcp2/1.18.0: 21 files, 1.4MB
+==> Installing php dependency: libssh2
+==> Pouring libssh2--1.11.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libssh2/1.11.1: 201 files, 1.3MB
+==> Installing php dependency: rtmpdump
+==> Pouring rtmpdump--2.4-20151223_3.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/rtmpdump/2.4-20151223_3: 21 files, 669.2KB
+==> Installing php dependency: lz4
+==> Pouring lz4--1.10.0.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/lz4/1.10.0: 24 files, 730.7KB
+==> Installing php dependency: xz
+==> Pouring xz--5.8.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xz/5.8.1: 96 files, 2.6MB
+==> Installing php dependency: zstd
+==> Pouring zstd--1.5.7.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/zstd/1.5.7: 32 files, 2.3MB
+==> Installing php dependency: curl
+==> Pouring curl--8.17.0.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/curl/8.17.0: 551 files, 4.7MB
+==> Installing php dependency: libtool
+==> Pouring libtool--2.5.4.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libtool/2.5.4: 76 files, 4.1MB
+==> Installing php dependency: unixodbc
+==> Pouring unixodbc--2.3.14.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/unixodbc/2.3.14: 48 files, 2.4MB
+==> Installing php dependency: freetds
+==> Pouring freetds--1.5.9.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/freetds/1.5.9: 1,420 files, 17.1MB
+==> Installing php dependency: libpng
+==> Pouring libpng--1.6.51.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libpng/1.6.51: 28 files, 1.4MB
+==> Installing php dependency: freetype
+==> Pouring freetype--2.14.1_1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/freetype/2.14.1_1: 68 files, 2.7MB
+==> Installing php dependency: libunistring
+==> Pouring libunistring--1.4.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libunistring/1.4.1: 59 files, 5.8MB
+==> Installing php dependency: gettext
+==> Pouring gettext--0.26_1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gettext/0.26_1: 2,428 files, 29.6MB
+==> Installing php dependency: fontconfig
+==> Pouring fontconfig--2.17.1.arm64_sequoia.bottle.1.tar.gz
+==> Regenerating font cache, this may take a while
+==> /opt/homebrew/Cellar/fontconfig/2.17.1/bin/fc-cache --force --really-force --verbose
+🍺  /opt/homebrew/Cellar/fontconfig/2.17.1: 98 files, 1.6MB
+==> Installing php dependency: jpeg-turbo
+==> Pouring jpeg-turbo--3.1.2.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/jpeg-turbo/3.1.2: 47 files, 3.7MB
+==> Installing php dependency: giflib
+==> Pouring giflib--5.2.2.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/giflib/5.2.2: 20 files, 560KB
+==> Installing php dependency: highway
+==> Pouring highway--1.3.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/highway/1.3.0: 81 files, 5.6MB
+==> Installing php dependency: imath
+==> Pouring imath--3.2.2.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/imath/3.2.2: 50 files, 990KB
+==> Installing php dependency: libtiff
+==> Pouring libtiff--4.7.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libtiff/4.7.1: 488 files, 9.0MB
+==> Installing php dependency: little-cms2
+==> Pouring little-cms2--2.17.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/little-cms2/2.17: 23 files, 1.5MB
+==> Installing php dependency: libdeflate
+==> Pouring libdeflate--1.25.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libdeflate/1.25: 17 files, 336.4KB
+==> Installing php dependency: openjph
+==> Pouring openjph--0.25.3.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openjph/0.25.3: 25 files, 637.3KB
+==> Installing php dependency: openexr
+==> Pouring openexr--3.4.4.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openexr/3.4.4: 212 files, 4.6MB
+==> Installing php dependency: webp
+==> Pouring webp--1.6.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/webp/1.6.0: 64 files, 2.6MB
+==> Installing php dependency: jpeg-xl
+==> Pouring jpeg-xl--0.11.1_3.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/jpeg-xl/0.11.1_3: 64 files, 36.1MB
+==> Installing php dependency: libvmaf
+==> Pouring libvmaf--3.0.0.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/libvmaf/3.0.0: 235 files, 7.5MB
+==> Installing php dependency: aom
+==> Pouring aom--3.13.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/aom/3.13.1: 28 files, 10.7MB
+==> Installing php dependency: dav1d
+==> Pouring dav1d--1.5.2.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/dav1d/1.5.2: 16 files, 944.3KB
+==> Installing php dependency: libavif
+==> Pouring libavif--1.3.0.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/libavif/1.3.0: 22 files, 1MB
+==> Installing php dependency: gd
+==> Pouring gd--2.3.3_6.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gd/2.3.3_6: 34 files, 1.6MB
+==> Installing php dependency: gmp
+==> Pouring gmp--6.3.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/gmp/6.3.0: 22 files, 3.4MB
+==> Installing php dependency: icu4c@78
+==> Pouring icu4c@78--78.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/icu4c@78/78.1: 279 files, 87.9MB
+==> Installing php dependency: krb5
+==> Pouring krb5--1.22.1.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/krb5/1.22.1: 163 files, 5.9MB
+==> Installing php dependency: libpq
+==> Pouring libpq--18.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libpq/18.1: 2,423 files, 35.4MB
+==> Installing php dependency: libsodium
+==> Pouring libsodium--1.0.20.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libsodium/1.0.20: 78 files, 904.6KB
+==> Installing php dependency: libzip
+==> Pouring libzip--1.11.4.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libzip/1.11.4: 161 files, 957KB
+==> Installing php dependency: net-snmp
+==> Pouring net-snmp--5.9.4.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/net-snmp/5.9.4: 554 files, 15.7MB
+==> Installing php dependency: oniguruma
+==> Pouring oniguruma--6.9.10.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/oniguruma/6.9.10: 15 files, 1.5MB
+==> Installing php dependency: openldap
+==> Pouring openldap--2.6.10_1.arm64_sequoia.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/openldap/2.6.10_1: 342 files, 9.1MB
+==> Installing php dependency: readline
+==> Pouring readline--8.3.1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/readline/8.3.1: 56 files, 2.7MB
+==> Installing php dependency: sqlite
+==> Pouring sqlite--3.51.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/sqlite/3.51.0: 13 files, 5.2MB
+==> Installing php dependency: tidy-html5
+==> Pouring tidy-html5--5.8.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/tidy-html5/5.8.0: 15 files, 3.2MB
+==> Installing php
+==> Pouring php--8.5.0.arm64_sequoia.bottle.tar.gz
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set php_ini /opt/homebrew/etc/php/8.5/php.ini system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set php_dir /opt/homebrew/share/pear system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set doc_dir /opt/homebrew/share/pear/doc system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set ext_dir /opt/homebrew/lib/php/pecl/20250925 system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set bin_dir /opt/homebrew/opt/php/bin system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set data_dir /opt/homebrew/share/pear/data system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set cfg_dir /opt/homebrew/share/pear/cfg system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set www_dir /opt/homebrew/share/pear/htdocs system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set man_dir /opt/homebrew/share/man system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set test_dir /opt/homebrew/share/pear/test system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear config-set php_bin /opt/homebrew/opt/php/bin/php system
+==> /opt/homebrew/Cellar/php/8.5.0/bin/pear update-channels
+==> Caveats
+The PHP Internationalization extension is now in the `php-intl` formula.
+
+To enable PHP in Apache add the following to httpd.conf and restart Apache:
+    LoadModule php_module /opt/homebrew/opt/php/lib/httpd/modules/libphp.so
+
+    <FilesMatch \.php$>
+        SetHandler application/x-httpd-php
+    </FilesMatch>
+
+Finally, check DirectoryIndex includes index.php
+    DirectoryIndex index.php index.html
+
+The php.ini and php-fpm.ini file can be found in:
+    /opt/homebrew/etc/php/8.5/
+
+To start php now and restart at login:
+  brew services start php
+Or, if you don't want/need a background service you can just run:
+  /opt/homebrew/opt/php/sbin/php-fpm --nodaemonize
+==> Summary
+🍺  /opt/homebrew/Cellar/php/8.5.0: 533 files, 126.4MB
+==> Running `brew cleanup php`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+==> php
+The PHP Internationalization extension is now in the `php-intl` formula.
+
+To enable PHP in Apache add the following to httpd.conf and restart Apache:
+    LoadModule php_module /opt/homebrew/opt/php/lib/httpd/modules/libphp.so
+
+    <FilesMatch \.php$>
+        SetHandler application/x-httpd-php
+    </FilesMatch>
+
+Finally, check DirectoryIndex includes index.php
+    DirectoryIndex index.php index.html
+
+The php.ini and php-fpm.ini file can be found in:
+    /opt/homebrew/etc/php/8.5/
+
+To start php now and restart at login:
+  brew services start php
+Or, if you don't want/need a background service you can just run:
+  /opt/homebrew/opt/php/sbin/php-fpm --nodaemonize
+```

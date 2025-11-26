@@ -655,3 +655,12 @@ wiki_dbへの全アクセス許可
 GRANT ALL PRIVILEGES ON wiki_db.* TO 'wikiuser'@'%';
 Query OK, 0 rows affected (0.00 sec)
 ```
+
+mysqlにリモートアクセス全てのIPから許可
+```
+mysqldセクションに追加
+/etc/my.cnf
+
+[mysqld]
+bind-address = 0.0.0.0
+```

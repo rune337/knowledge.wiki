@@ -7,4 +7,4 @@
   * [[SSL]]
   * [[DNS]]
   * [[Proxy]]
-  *[[HomeBrew　インストール]]
+  * [[HomeBrew　インストール]]

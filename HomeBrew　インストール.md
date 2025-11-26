@@ -664,3 +664,9 @@ mysqldセクションに追加
 [mysqld]
 bind-address = 0.0.0.0
 ```
+
+今いるディレクトリをドキュメントルートとして起動
+```
+ php -S localhost:8000                                                     
+[Thu Nov 27 04:02:02 2025] PHP 8.5.0 Development Server (http://localhost:8000) started
+```

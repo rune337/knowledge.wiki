@@ -8,4 +8,4 @@
 [[SSL]]<br/>
 [[DNS]]<br/>
 [[Proxy]]<br/>
-[[MAC homebrew]]
+[[HomeBrew　インストール]]

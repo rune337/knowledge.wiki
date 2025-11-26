@@ -7,5 +7,5 @@
 [[sql]]<br/>
 [[SSL]]<br/>
 [[DNS]]<br/>
-[[Proxy]]<br/ >
+[[Proxy]]<br/>
 [[MAC homebrew]]

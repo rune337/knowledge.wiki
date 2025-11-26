@@ -141,5 +141,85 @@ eval "$( ... )" でその出力を シェルで実行して環境に反映する
 
 サービス確認
 ```
-launchctl list | grep -i https
+サービスリスト表示
+launchctl list | grep -i httpd
+
+httpdインストール
+brew install httpd
+
+==> Fetching downloads for: httpd
+✔︎ Bottle Manifest httpd (2.4.65_1)                                                                                                                                                       [Downloaded   24.6KB/ 24.6KB]
+✔︎ Bottle Manifest apr-util (1.6.3_1)                                                                                                                                                     [Downloaded   18.7KB/ 18.7KB]
+✔︎ Bottle Manifest brotli (1.2.0)                                                                                                                                                         [Downloaded    8.0KB/  8.0KB]
+✔︎ Bottle Manifest libnghttp2 (1.68.0)                                                                                                                                                    [Downloaded    7.3KB/  7.3KB]
+✔︎ Bottle Manifest pcre2 (10.47)                                                                                                                                                          [Downloaded   10.4KB/ 10.4KB]
+✔︎ Bottle apr-util (1.6.3_1)                                                                                                                                                              [Downloaded  250.7KB/250.7KB]
+✔︎ Bottle brotli (1.2.0)                                                                                                                                                                  [Downloaded  793.9KB/793.9KB]
+✔︎ Bottle libnghttp2 (1.68.0)                                                                                                                                                             [Downloaded  220.8KB/220.8KB]
+✔︎ Bottle pcre2 (10.47)                                                                                                                                                                   [Downloaded    2.4MB/  2.4MB]
+✔︎ Bottle httpd (2.4.65_1)                                                                                                                                                                [Downloaded    7.6MB/  7.6MB]
+==> Installing dependencies for httpd: apr-util, brotli, libnghttp2 and pcre2
+==> Installing httpd dependency: apr-util
+==> Pouring apr-util--1.6.3_1.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/apr-util/1.6.3_1: 55 files, 937.3KB
+==> Installing httpd dependency: brotli
+==> Pouring brotli--1.2.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/brotli/1.2.0: 33 files, 1.9MB
+==> Installing httpd dependency: libnghttp2
+==> Pouring libnghttp2--1.68.0.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libnghttp2/1.68.0: 14 files, 788.7KB
+==> Installing httpd dependency: pcre2
+==> Pouring pcre2--10.47.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pcre2/10.47: 244 files, 7.3MB
+==> Installing httpd
+==> Pouring httpd--2.4.65_1.arm64_sequoia.bottle.1.tar.gz
+==> Caveats
+DocumentRoot is /opt/homebrew/var/www.
+
+The default ports have been set in /opt/homebrew/etc/httpd/httpd.conf to 8080 and in
+/opt/homebrew/etc/httpd/extra/httpd-ssl.conf to 8443 so that httpd can run without sudo.
+
+To start httpd now and restart at login:
+  brew services start httpd
+Or, if you don't want/need a background service you can just run:
+  /opt/homebrew/opt/httpd/bin/httpd -D FOREGROUND
+==> Summary
+🍺  /opt/homebrew/Cellar/httpd/2.4.65_1: 1,662 files, 33.7MB
+==> Running `brew cleanup httpd`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+==> httpd
+DocumentRoot is /opt/homebrew/var/www.
+
+The default ports have been set in /opt/homebrew/etc/httpd/httpd.conf to 8080 and in
+/opt/homebrew/etc/httpd/extra/httpd-ssl.conf to 8443 so that httpd can run without sudo.
+
+To start httpd now and restart at login:
+  brew services start httpd
+Or, if you don't want/need a background service you can just run:
+  /opt/homebrew/opt/httpd/bin/httpd -D FOREGROUND
+
+リスト表示
+brew list
+==> Formulae
+apr		apr-util	brotli		ca-certificates	httpd		libnghttp2	openssl@3	pcre2
+
+==> Casks
+
+見やすく表示
+brew list | tr ' ' '\n'
+apr
+apr-util
+brotli
+ca-certificates
+httpd
+libnghttp2
+openssl@3
+pcre2
+
+brew services start httpd
+==> Successfully started `httpd` (label: homebrew.mxcl.httpd)
+
+launchctl list | grep -i httpd
 ```

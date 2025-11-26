@@ -625,3 +625,33 @@ mysqlnd
 pdo_mysql
 amadeus@AmadeusnoMacBook-Pro Wiki % 
 ```
+
+
+root
+```
+SELECT user, host, plugin FROM mysql.user;
++------------------+-----------+-----------------------+
+| user             | host      | plugin                |
++------------------+-----------+-----------------------+
+| mysql.infoschema | localhost | caching_sha2_password |
+| mysql.session    | localhost | caching_sha2_password |
+| mysql.sys        | localhost | caching_sha2_password |
+| root             | localhost | caching_sha2_password |
++------------------+-----------+--------
+
+
+---------------+
+4 rows in set (0.00 sec)
+```
+
+
+ユーザ作成
+```
+ユーザ作成
+CREATE USER 'wikiuser'@'%' IDENTIFIED WITH caching_sha2_password BY '4869Niko!';
+Query OK, 0 rows affected (0.02 sec)
+
+wiki_dbへの全アクセス許可
+GRANT ALL PRIVILEGES ON wiki_db.* TO 'wikiuser'@'%';
+Query OK, 0 rows affected (0.00 sec)
+```

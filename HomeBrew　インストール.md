@@ -1,6 +1,7 @@
 
 https://brew.sh/ja/
 
+### 1
 homebrewインストール
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -139,6 +140,7 @@ eval "$( ... )" でその出力を シェルで実行して環境に反映する
 3行目：今すぐ PATH を反映して brew コマンドが使えるようにする
 ```
 
+### 2
 サービス確認
 ```
 サービスリスト表示
@@ -225,6 +227,7 @@ brew services start httpd
 launchctl list | grep -i httpd
 ```
 
+### 3
 phpインストール
 ```
 サービス起動確認
@@ -559,6 +562,7 @@ launchctl list | grep -i php
 16845	0	homebrew.mxcl.php
 ```
 
+### 4
 Apacheとphp連携
 ```
 サービス起動
@@ -586,6 +590,7 @@ echo "<?php phpinfo(); ?>" > /opt/homebrew/var/www/index.php
 curl http://localhost/index.php
 ```
 
+### その他
 コマンド一覧
 ```
 started なら PHP-FPM が起動中

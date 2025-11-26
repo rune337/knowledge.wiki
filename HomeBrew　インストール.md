@@ -221,5 +221,6 @@ pcre2
 brew services start httpd
 ==> Successfully started `httpd` (label: homebrew.mxcl.httpd)
 
+起動サービス確認
 launchctl list | grep -i httpd
 ```

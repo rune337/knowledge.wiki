@@ -141,5 +141,5 @@ eval "$( ... )" でその出力を シェルで実行して環境に反映する
 
 サービス確認
 ```
-launchctl list | grep -I apache
+launchctl list | grep -i https
 ```

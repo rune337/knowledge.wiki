@@ -581,6 +581,8 @@ Stopping `httpd`... (might take a while)
 
 ドキュメントルートで確認
 echo "<?php phpinfo(); ?>" > /opt/homebrew/var/www/index.php
+
+デフォルトの80でlistenしている場合
 curl http://localhost/index.php
 ```
 
@@ -591,4 +593,14 @@ brew services list
 Name  Status  User    File
 httpd started amadeus ~/Library/LaunchAgents/homebrew.mxcl.httpd.plist
 ⭐︎php   started amadeus ~/Library/LaunchAgents/homebrew.mxcl.php.plist
+
+ポート確認
+sudo lsof -i :80
+
+どのポートでlistenしているか確認
+curl http://localhost/index.php
+Listen 8080の行を確認
+
+8080の場合
+curl http://localhost:8080/index.php
 ```

@@ -197,3 +197,9 @@ SELECT COUNT(*) FROM acts_output;
 OPTIONALLY ENCLOSED BY '"' を必ず指定<br/>
 カラム型の長さに注意<br/>
 --secure-file-priv の制限を理解<br/>
+
+
+データベース選択
+```
+ use wiki_db;
+```

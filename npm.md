@@ -104,6 +104,26 @@ Browserslist: caniuse-lite is outdated. Please run:
 8 assets
 747 modules
 webpack 5.90.3 compiled successfully in 2289 ms
+
+distがある
+ls
+babel.config.cjs	LICENSE			package.json		README.md		src			tsconfig.json		webpack.config.cjs
+⭐︎dist			node_modules		playwright.config.ts	scripts			test			webpack.common.cjs
+
+cd dist 
+
+ls
+assets		core		core.js		dist		LICENSE		package.json	quill.js	README.md	types.d.js	ui
+blots		core.d.ts	core.js.map	formats		modules		quill.d.ts	quill.js.map	themes		types.d.js.map
+
+cd dist
+
+pwd
+/Users/amadeus/Downloads/quill-main/packages/quill/dist/dist
+
+cp quill.js /opt/homebrew/var/www/Wiki/quill
+
+cp quill.snow.css /opt/homebrew/var/www/Wiki/quill
 ```
 
 npmインストールエラー

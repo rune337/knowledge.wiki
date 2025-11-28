@@ -1,14 +1,14 @@
-gitの開始
+gitの開始、.gitを作ってローカルリポジトリとする
 ```
 git init
 ```
 
-git statusの確認
+git statusの確認、変更したファイルがあるかの確認
 ```
 git status
 ```
 
-gitの追加
+gitの追加これは変更の追加
 ```
 git add .
 ```

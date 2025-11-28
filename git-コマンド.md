@@ -55,12 +55,10 @@ GitHubの右上のプロフィール → Settings → Developer settings → Per
 
 
 エラー
-```
-addで変更を追加していない時に出るエラー
-
+addで変更を追加していない時に出るエラー<br/>
 git add .をして
 git commit -m ''をするとコミットできる
-
+```
 git commit -m "css追加、htmlをphpに修正、投稿一覧をナビの下にタイトル表示" 
 On branch main
 Your branch is up to date with 'origin/main'.

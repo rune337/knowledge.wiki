@@ -118,6 +118,10 @@ blots		core.d.ts	core.js.map	formats		modules		quill.d.ts	quill.js.map	themes		t
 
 cd dist
 
+ls
+quill.bubble.css		quill.core.css			quill.core.js			quill.core.js.map		quill.js.LICENSE.txt		quill.snow.css⭐︎
+quill.bubble.css.map		quill.core.css.map		quill.core.js.LICENSE.txt	quill.js⭐︎			quill.js.map			quill.snow.css.map
+
 pwd
 /Users/amadeus/Downloads/quill-main/packages/quill/dist/dist
 

@@ -11,4 +11,4 @@
 [[HomeBrew　インストール]]<br/>
 [[PHP]]<br/>
 [[github操作メモ]]<br/>
-[[gitコマンド]]
+[[[git コマンド]]

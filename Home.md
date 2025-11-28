@@ -9,5 +9,5 @@
 [[DNS]]<br/>
 [[Proxy]]<br/>
 [[HomeBrew　インストール]]<br/>
-[[PHP]]
+[[PHP]]<br/>
 [[Git]]

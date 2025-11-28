@@ -84,10 +84,29 @@ To address all issues (including breaking changes), run:
   npm audit fix --force
 
 Run `npm audit` for details.
-これでbuild完了
+npmインストール完了
+次にbuild
+
+buildする
+cd packages/quill
+
+npm run build   
+> quill@2.0.3 build
+> ./scripts/build production
+
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Successfully compiled 64 files with Babel (463ms).
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+8 assets
+747 modules
+webpack 5.90.3 compiled successfully in 2289 ms
 ```
 
-エラー
+npmインストールエラー
 ```
 npm install
 ⠏
@@ -163,4 +182,124 @@ npm -v
 10.8.2
 
 ここまでしたらnpm install
+```
+
+buldエラー
+```
+npm run build
+
+> quill@2.0.3 build
+> ./scripts/build production
+
+../../node_modules/webpack/types.d.ts:13421:15 - error TS2417: Class static side 'typeof WebpackError' incorrectly extends base class static side '{ readonly prototype: Error; captureStackTrace(targetObject: object, constructorOpt?: Function | undefined): void; prepareStackTrace(err: Error, stackTraces: CallSite[]): any; stackTraceLimit: number; }'.
+  Types of property 'prepareStackTrace' are incompatible.
+    Type '((err: Error, stackTraces: CallSite[]) => any) | undefined' is not assignable to type '(err: Error, stackTraces: CallSite[]) => any'.
+      Type 'undefined' is not assignable to type '(err: Error, stackTraces: CallSite[]) => any'.
+
+13421 declare class WebpackError extends Error {
+                    ~~~~~~~~~~~~
+
+
+Found 1 error in ../../node_modules/webpack/types.d.ts:13421
+
+npm error Lifecycle script `build` failed with error:
+npm error code 2
+npm error path /Users/amadeus/Downloads/quill-main/packages/quill
+npm error workspace quill@2.0.3
+npm error location /Users/amadeus/Downloads/quill-main/packages/quill
+npm error command failed
+npm error command sh -c ./scripts/build production
+
+インストールツールのバージョンを下げる
+nvm install 18
+Downloading and installing node v18.20.8...
+Downloading https://nodejs.org/dist/v18.20.8/node-v18.20.8-darwin-arm64.tar.xz...
+############################################################################################################################################################################################################### 100.0%
+Computing checksum with sha256sum
+Checksums matched!
+Now using node v18.20.8 (npm v10.8.2)
+
+nvm use 18
+Now using node v18.20.8 (npm v10.8.2)
+
+node -v
+v18.20.8
+
+npm -v
+10.8.2
+
+クリーンインストール
+node_modules削除
+rm -rf node_modules package-lock.json
+#
+
+npmキャッシュクリア
+npm cache clean --force
+npm warn using --force Recommended protections disabled.
+
+これでもダメなのでエラーを無視するようにする
+
+Downloads/quill-main/packages/quill/tsconfig.json
+{
+  "ts-node": {
+    "compilerOptions": {
+      "esModuleInterop": true
+    }
+  },
+  "compilerOptions": {
+    "outDir": "./dist",
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "module": "ES2020",
+    "moduleResolution": "bundler",
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true
+  },
+  "include": ["src/**/*", "test/**/*"]
+}
+↓
+{
+  "ts-node": {
+    "compilerOptions": {
+      "esModuleInterop": true
+    }
+  },
+  "compilerOptions": {
+    "outDir": "./dist",
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "module": "ES2020",
+    "moduleResolution": "bundler",
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true☆
+  },
+  "include": ["src/**/*", "test/**/*"]
+}
+
+うまくいく
+npm run build   
+
+> quill@2.0.3 build
+> ./scripts/build production
+
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Successfully compiled 64 files with Babel (463ms).
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+8 assets
+747 modules
+webpack 5.90.3 compiled successfully in 2289 ms
+       
 ```

@@ -53,3 +53,31 @@ GitHubの右上のプロフィール → Settings → Developer settings → Per
 別でうまくいかないときRepository security advisoriesをread and writeで追加したらいった
 ```
 
+
+エラー
+```
+addで変更を追加していない時に出るエラー
+
+git add .をして
+git commit -m ''をするとコミットできる
+
+git commit -m "css追加、htmlをphpに修正、投稿一覧をナビの下にタイトル表示" 
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   database.php
+	modified:   delete.php
+	modified:   main.css
+	modified:   save.php
+	deleted:    wiki.html
+	modified:   wiki.php
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	list.php
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```

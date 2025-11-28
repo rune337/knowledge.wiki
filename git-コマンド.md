@@ -13,7 +13,7 @@ gitの追加
 git add .
 ```
 
-コミット
+コミット内容の説明を書く
 ```
 git commit -m "first commit" 
 ```
